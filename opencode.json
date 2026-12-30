@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "archeotech": {
+        "type": "remote",
+        "url": "https://archeotech.r00ted.ch/mcp"
+      }
+    }
+  }
+}
