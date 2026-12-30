@@ -44,6 +44,16 @@ BUILD=$PWD/app.exe ARGS="--payload exit_error" ../../exec.sh
 BUILD=$PWD/app.exe ARGS="--payload print_message --rwx" ../../exec.sh
 ```
 
+## Preconditions
+
+- The lab victim only sleeps; it creates no special target state.
+- A real target must be a running same-user process with
+  `PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_CREATE_THREAD` (plus query
+  / synchronize rights) and must tolerate an extra remote thread.
+- Use `--pid PID` to target a real process. `print_message` output is only
+  visible for a self-spawned victim whose stdout is inherited; use
+  `create_temp_file` for other targets.
+
 ## Options
 
 ```

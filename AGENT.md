@@ -69,6 +69,14 @@ inject into it by PID, wait for execution, verify the payload, and clean up.
 The victim must inherit duplicated stdin/stdout/stderr handles from the
 injector so `print_message` output appears in the captured stdout of `app.exe`.
 
+The self-spawned victim is a **lab harness**, not a generic real target. It may
+deliberately create preconditions for a technique (extra threads to hijack,
+alertable waits, GUI window/message loop, fibers, thread pool, loaded DLL, COM
+activity, etc.). Those preconditions are not automatically present in a real
+process. Every technique must document what its victim implements and what a
+real target must already provide - see
+[Preconditions: lab victim vs real target](#preconditions-lab-victim-vs-real-target).
+
 ### Payload verification
 
 The shellcodes are in `~/repos/Mutagen-ICE/data/shellcodes`:
@@ -166,20 +174,78 @@ section in `remote-process-injection.md`.
 | 18 | `18_dll_text_overwrite` | Find safe `.text` region in loaded DLL, change protection, write shellcode, restore RX, remote thread there | Prefer a rarely-used host DLL/region; back up and restore bytes. Verify thread starts inside `MEM_IMAGE`. Avoid CFG-protected/active code paths. |
 | 19 | `19_mockingjay` | Write shellcode into existing RWX section of a loaded DLL and trigger via normal control flow | Remote target must already load a DLL with a suitable RWX section (e.g. `msys-2.0.dll`). No self-injection variant; target must be a running process with that module loaded. Verify via `create_temp_file`. |
 
+### Preconditions: lab victim vs real target
+
+A technique that works against the self-spawned victim may do nothing against a
+real process if the victim was the only reason the required state existed. For
+example, if the victim creates an idle worker thread solely to be hijacked, a
+real target must already have a suitable suspendable thread; if it loops in
+`SleepEx(..., TRUE)`, a real target must have an alertable thread; if it loads a
+DLL with an RWX section, the real target must already load that DLL and exercise
+it.
+
+For every technique, document the following in its README, `--help` output, and
+diagnostics:
+
+1. **Required target precondition** - access rights, existing thread state
+   (alertable, waiting, suspendable), GUI window/message pump, fiber/FLS,
+   thread pool/worker factory, loaded module/section, COM or indirect-call
+   activity, specific Windows build/offsets, etc.
+2. **What the lab victim implements** - the exact `--victim-mode` / extra
+   threads / window / fiber / DLL it creates, and whether that is purely a test
+   precondition.
+3. **Real-target selection** - how `--pid PID` (plus `--thread-id TID`, DLL
+   name, mode, etc.) lets the operator pick a real target, how the injector
+   validates/detects the precondition, and how it fails gracefully when the
+   precondition is missing. Never assume arbitrary real processes satisfy it.
+4. **Cleanup and restoration** - restoring hijacked contexts, patched bytes,
+   pointers/callback entries, and permissions so a real target stays stable.
+
+State explicitly in the README when a precondition is implemented by the test
+victim and must be arranged or discovered separately on a real target.
+
+Precondition matrix (fill in/adjust as techniques are implemented):
+
+| # | Lab victim precondition (if any) | Real target requirement |
+|---|---|---|
+| 1 | None (victim only sleeps). | Same-user running PID with `PROCESS_VM_OPERATION \| PROCESS_VM_WRITE \| PROCESS_CREATE_THREAD`. |
+| 2 | None (victim only sleeps); view mapped from injector. | Same-user running PID with `PROCESS_VM_OPERATION \| PROCESS_CREATE_THREAD` (validated via `OpenProcess`); no thread/window/module state. |
+| 3 | `--victim-mode alertable` loops `SleepEx(..., TRUE)` for plain `QueueUserAPC`; `sleep` mode returns to user mode for special-user APC. | Alertable thread (plain APC) or non-suspended valid thread returning to user mode (special-user APC, Windows 11/Server 2022+); allow `--thread-id`; injector filters terminated/suspended threads and fails verification on timeout if precondition is missing. |
+| 4 | Victim mode creates extra idle thread(s) to suspend/hijack. | Existing suspendable thread that can be safely redirected; save/restore context. |
+| 5 | Victim mode provides a hijackable thread; injector builds the remote call stack. | Existing hijackable thread; `THREAD_GET/SET_CONTEXT`, valid x64 call frame, safe restore. |
+| 6 | Victim mode creates a thread blocked in a known wait with a suitable return address on its stack. | Existing waiting/thread-pool thread; stack walking and return-target validation. |
+| 7 | Victim has loaded modules, preferably an existing RWX/JIT region for staging. | Compatible gadgets in loaded modules and an existing RWX region; build-specific offsets. |
+| 8 | Victim mode calls the chosen `ntdll` function repeatedly (e.g. `Sleep`/`NtDelayExecution`). | Target frequently calls the patched function; backup/restore original bytes. |
+| 9 | Victim has at least one thread for special-user APC delivery. | Valid target thread; staging via thread description (no `PROCESS_VM_WRITE`). |
+| 10 | `--victim-mode pool` creates/uses a thread pool/worker factory. | Compatible thread pool/worker factory; Windows-build-specific structure offsets. |
+| 11 | `--victim-mode fiber` converts to a fiber and yields/blocks. | Target already uses fibers / has dormant fibers and FLS callbacks. |
+| 12 | None - target must be `explorer.exe` with `Shell_TrayWnd`/`CTray`. | Interactive-desktop `explorer.exe`; save/restore `CTray` pointer; never use `exit_error`. |
+| 13 | `--victim-mode window` creates a GUI window and message loop (or use explorer). | GUI process with a callback table and a message trigger; restore overwritten entry. |
+| 14 | `--victim-mode com` performs COM proxy/indirect calls that hit the target pointer. | Target exercises the CFG/COM proxy pointer; known DLL layout; restore pointer. |
+| 15 | Victim mode loads a chosen host DLL with free `.text` space. | Target already has a suitable DLL and enough `.text` space; backup/restore bytes. |
+| 16 | Same host DLL as 15, plus backup/restore after execution. | Same as 15; payload must be independent of the stomped region so it can be restored. |
+| 17 | None beyond a running target; injector maps a legitimate DLL image section into it. | Running PID with VM/section rights; do not use `CREATE_SUSPENDED` creation-time tricks. |
+| 18 | Victim mode loads a chosen DLL with a safe `.text` region. | Target with loaded host DLL and protectable/writable `.text` region; restore bytes/protection. |
+| 19 | Victim mode loads a DLL with an existing RWX section (e.g. `msys-2.0.dll`) and exercises it. | Running target already loading a DLL with a suitable RWX section and triggering normal control flow. |
+
 ### Victim modes
 
 For techniques that need target state (alertable thread, spare thread, fiber,
 thread pool, GUI window, specific loaded DLL), extend the internal
 `--victim` mode rather than creating a separate target binary. Examples:
 
+- `--victim --victim-mode sleep`: sleep in slices and return to user mode.
 - `--victim --victim-mode alertable`: loop `SleepEx(INFINITE, TRUE)`.
 - `--victim --victim-mode threads`: create extra sleeping/worker threads.
 - `--victim --victim-mode fiber`: `ConvertThreadToFiber`, create/yield fibers.
 - `--victim --victim-mode window`: create a hidden/visible window and pump messages.
+- `--victim --victim-mode pool`: create and use a thread pool/worker factory.
+- `--victim --victim-mode dll`: load a specified host DLL.
 
 Always spawn the victim normally (not suspended) and let it initialize before
-injection; these are running-process techniques. Document the victim mode and
-any Windows-version assumptions in the technique README.
+injection; these are running-process techniques. Document the victim mode,
+preconditions, real-target selection, and any Windows-version assumptions in
+the technique README.
 
 ---
 
@@ -199,14 +265,15 @@ any Windows-version assumptions in the technique README.
    - plus technique-specific flags/modes needed to exercise the path.
 7. Make sure `app.exe` exits 0 only on verified success, spawned victims are
    cleaned up, and target stability is preserved.
-8. Update this file's progress list below and document limitations in the
-   technique README.
+8. Update this file's progress list below, the precondition matrix above, and
+   the technique README (including any victim-implemented preconditions and
+   real-target requirements).
 
 ## Progress
 
 - [x] 1 classic remote-thread injection
-- [ ] 2 section mapping injection
-- [ ] 3 APC queue injection
+- [x] 2 section mapping injection
+- [x] 3 APC queue injection
 - [ ] 4 thread execution hijacking
 - [ ] 5 Phantom Call / `RtlRemoteCall`
 - [ ] 6 Waiting Thread Hijacking
