@@ -55,6 +55,7 @@
 #define DEFAULT_TIMEOUT_MS      5000
 #define SETTLE_MS               150
 #define POLL_MS                 10
+#define MODULE_WAIT_MS          5000
 #define VICTIM_TRIGGER_MS       10
 
 #define CODE_PAGE_SIZE   0x1000u
@@ -184,6 +185,30 @@ static BOOL spawn_victim(DWORD wait_ms, PROCESS_INFORMATION *pi)
     return ok;
 }
 
+static int wait_for_victim_ready(DWORD pid, HANDLE h_watch, DWORD wait_ms)
+{
+    WCHAR ready_name[64];
+    ULONGLONG start = GetTickCount64();
+
+    swprintf(ready_name, sizeof(ready_name) / sizeof(ready_name[0]),
+             L"Local\\procinj14-ready-%lu", (unsigned long)pid);
+    for (;;) {
+        HANDLE h_ready = OpenEventW(SYNCHRONIZE, FALSE, ready_name);
+        if (h_ready) {
+            DWORD r = WaitForSingleObject(h_ready, wait_ms);
+            CloseHandle(h_ready);
+            return r == WAIT_OBJECT_0;
+        }
+        if (h_watch && WaitForSingleObject(h_watch, 0) == WAIT_OBJECT_0) {
+            return 0;
+        }
+        if ((DWORD)(GetTickCount64() - start) >= wait_ms) {
+            return 0;
+        }
+        Sleep(POLL_MS);
+    }
+}
+
 /* Minimal stand-in for a COM proxy/vtable target. NdrProxyForwardingFunction13
  * validates vtable[0x68/8] via combase's __guard_check_icall_fptr and then
  * tail-jumps to this function. It has the same four-register calling shape. */
@@ -244,19 +269,37 @@ static int run_victim(DWORD wait_ms)
 
     printf("[*] victim mode=com: invoking combase!NdrProxyForwardingFunction13 "
            "proxy path with fake vtable target\n");
+    fflush(stdout);
 
-    start = GetTickCount64();
-    for (;;) {
-        ULONG_PTR elapsed = (ULONG_PTR)(GetTickCount64() - start);
-        if (wait_ms != 0 && elapsed >= (ULONG_PTR)wait_ms) {
-            break;
+    /* Signal readiness only after combase.dll is loaded and the proxy stub is
+     * resolved, so the injector does not race the loader. */
+    {
+        WCHAR ready_name[64];
+        HANDLE h_ready;
+        swprintf(ready_name, sizeof(ready_name) / sizeof(ready_name[0]),
+                 L"Local\\procinj14-ready-%lu",
+                 (unsigned long)GetCurrentProcessId());
+        h_ready = CreateEventW(NULL, TRUE, TRUE, ready_name);
+        if (!h_ready) {
+            fprintf(stderr, "[-] victim CreateEventW(ready) failed (error %lu)\n",
+                    GetLastError());
+            return 1;
         }
-        ndr_proxy(&proxy, NULL, NULL, NULL);
-        calls++;
-        if ((calls % 100u) == 0u) {
-            printf("[*] victim mode=com: %lu COM proxy forwarding calls\n", calls);
+
+        start = GetTickCount64();
+        for (;;) {
+            ULONG_PTR elapsed = (ULONG_PTR)(GetTickCount64() - start);
+            if (wait_ms != 0 && elapsed >= (ULONG_PTR)wait_ms) {
+                break;
+            }
+            ndr_proxy(&proxy, NULL, NULL, NULL);
+            calls++;
+            if ((calls % 100u) == 0u) {
+                printf("[*] victim mode=com: %lu COM proxy forwarding calls\n", calls);
+            }
+            Sleep(VICTIM_TRIGGER_MS);
         }
-        Sleep(VICTIM_TRIGGER_MS);
+        CloseHandle(h_ready);
     }
     return 0;
 }
@@ -930,6 +973,13 @@ int main(int argc, char **argv)
         printf("[*] lab victim precondition: --victim-mode com calls "
                "combase!NdrProxyForwardingFunction13 with a fake proxy/vtable "
                "(test harness only)\n");
+        if (!wait_for_victim_ready(target_pid, pi.hProcess, MODULE_WAIT_MS)) {
+            fprintf(stderr, "[-] spawned victim did not signal combase ready "
+                            "within %lu ms\n", (unsigned long)MODULE_WAIT_MS);
+            fprintf(stderr, "[-] precondition missing: victim failed to load "
+                            "combase.dll or resolve the COM proxy stub\n");
+            goto cleanup;
+        }
     }
     printf("[+] target pid: %lu%s\n", (unsigned long)target_pid,
            spawned ? " (spawned victim)" : " (existing process)");

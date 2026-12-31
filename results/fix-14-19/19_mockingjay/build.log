@@ -1,0 +1,6 @@
+$ make
+--- stdout ---
+make: Nothing to be done for 'all'.
+
+--- stderr ---
+

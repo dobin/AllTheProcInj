@@ -1,0 +1,3 @@
+technique_id,technique,exec_arguments,submission_id,detected,verdict,status,detection_stage,execution_started,mde_cloud_alerts,defender_local_alerts,alert_titles,technique_verified,failure_lines,artifact_dir
+14,14_data_pointers,,79,False,not_detected,ok,,True,0,0,,True,,14_data_pointers/attempt-01
+19,19_mockingjay,,80,False,not_detected,ok,,True,0,0,,True,,19_mockingjay/attempt-01

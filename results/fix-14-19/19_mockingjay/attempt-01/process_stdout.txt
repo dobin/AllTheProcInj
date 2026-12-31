@@ -1,0 +1,22 @@
+[*] using embedded RWX-section fixture DLL
+[+] fixture DLL extracted to C:\Users\DOBINR~1\AppData\Local\Temp\procinj19-fixture-7416.dll
+[*] Technique 19: Mockingjay (remote RWX-section shellcode)
+[*] required precondition: target already loads a DLL with an existing RWX section (lab victim --victim-mode msys loads procinj19-fixture-7416.dll and exercises the selected stub)
+[+] payload: print_message (397 bytes), wrapper layout 456 bytes total
+[+] spawned victim pid=3492
+[*] lab victim precondition: --victim-mode msys loads C:\Users\DOBINR~1\AppData\Local\Temp\procinj19-fixture-7416.dll and exercises the selected RWX stub once patched (test harness only)
+[*] victim mode=msys: loaded host DLL C:\Users\DOBINR~1\AppData\Local\Temp\procinj19-fixture-7416.dll at 00007ff90e160000
+[+] victim trigger stub @ 00007ff90e162000 (section offset 0x0, msys autoload stub)
+[+] host module procinj19-fixture-7416.dll base=0x7ff90e160000 size=0xa000 path=C:\Users\DOBINR~1\AppData\Local\Temp\procinj19-fixture-7416.dll
+[+] OpenProcess: success (VM_OPERATION | VM_WRITE | VM_READ | QUERY_INFORMATION | SYNCHRONIZE; no PROCESS_CREATE_THREAD)
+[+] RWX section .autoloa rva=0x2000 vsize=0x2000 characteristics=0xe0000020 (existing RWX PE section; executable+writable/COW MEM_IMAGE)
+[+] trigger at section+0x0 rva=0x2000 addr=0x7ff90e162000 (msys autoload stub GetForegroundWindow)
+[+] completion counter @ 0x7ff90e1621c0, return trampoline @ +0x1a3
+[*] writing directly into existing RWX memory: no VirtualAllocEx, no VirtualProtectEx, no remote thread/APC
+[+] backed up 456 original RWX-section bytes
+[+] wrote and verified 456 bytes in existing RWX section; waiting for normal control flow to reach the trigger stub...
+MutaGen-ICE
+[+] completion marker incremented (value=1) at 0x7ff90e1621c0: payload executed and returned via normal control flow
+[+] restored 456 original RWX-section bytes (read-back verified; protection was never changed)
+[+] print_message payload completed; expected MutaGen-ICE on inherited stdout
+[+] target process still running and stable

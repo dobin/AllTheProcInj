@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "/home/dobin/repos/detonatecmd.py",
+    "--url",
+    "http://192.168.88.12:8000",
+    "--profile",
+    "mde",
+    "--runtime",
+    "30",
+    "--project",
+    "procinj",
+    "--file-comment",
+    "procinj 14_data_pointers (ff4e7a4e5979) payload-args=default",
+    "--submission-comment",
+    "procinj MDE test 14_data_pointers attempt 1",
+    "--wait-absorber",
+    "--json",
+    "/home/dobin/repos/procinj/results/fix-14-19/14_data_pointers/app.exe"
+  ],
+  "started_at": "2026-12-31T13:33:37+00:00",
+  "finished_at": "2026-12-31T13:37:35+00:00",
+  "returncode": 0,
+  "timed_out": false
+}

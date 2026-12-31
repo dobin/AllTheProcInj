@@ -19,9 +19,15 @@ already be a running process with a suitable DLL loaded (e.g.
 1. The injector resolves the payload and, without `--pid`, spawns the lab
    victim `app.exe --victim --victim-mode msys --dll msys-2.0.dll
    --function GetForegroundWindow --victim-wait MS`. The victim loads the DLL
-   and signals a per-PID ready event (`Local\procinj19-ready-<pid>`). With
-   `--pid PID`, the target process is used as-is; the injector never loads a
-   DLL into it.
+   and signals a per-PID ready event (`Local\procinj19-ready-<pid>`). If
+   `msys-2.0.dll` is not installed on the host, the injector extracts an
+   embedded self-contained fixture DLL (`fixture_dll.c`/`fixture_dll.S`,
+   `.autoloa` section characteristics `0xe0000020`, same autoload stub layout)
+   to `%TEMP%` and passes that path to the victim instead, so the lab remains
+   runnable on stock Windows without Git/MSYS. `--fixture-dll` forces the
+   fixture even when msys is present; the temporary DLL is deleted on cleanup.
+   With `--pid PID`, the target process is used as-is; the injector never loads
+   a DLL into it.
 2. It opens the target with `PROCESS_VM_OPERATION | PROCESS_VM_WRITE |
    PROCESS_VM_READ | PROCESS_QUERY_INFORMATION | SYNCHRONIZE` (no
    `PROCESS_CREATE_THREAD`) and locates the requested DLL (`--dll`, default
@@ -103,7 +109,7 @@ because the target may still be executing them.
 ## Build and test
 
 ```sh
-make                 # builds app.exe with x86_64-w64-mingw32-gcc
+make                 # builds app.exe (and embedded RWX fixture DLL) with x86_64-w64-mingw32-gcc
 make test            # runs print_message, create_temp_file, exit_error via ../../exec.sh
 make test-print
 make test-temp
@@ -288,6 +294,7 @@ that deliberately provides the precondition:
 --function NAME      msys autoload stub to overwrite/trigger (default GetForegroundWindow)
 --rwx-offset OFFSET  explicit offset inside the RWX section (overrides --function)
 --victim-mode msys   victim mode for --victim/spawned victim (msys)
+--fixture-dll        use the embedded RWX-section fixture DLL when msys is absent/present
 --keep-victim        leave a spawned victim running after the test
 --victim             internal helper: load --dll and exercise the trigger stub
 ```

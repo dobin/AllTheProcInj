@@ -1,0 +1,57 @@
+{
+  "batch_id": "fix-14-19",
+  "started_at": "2026-12-31T13:33:37+00:00",
+  "finished_at": "2026-12-31T13:41:33+00:00",
+  "techniques_requested": [
+    "14_data_pointers",
+    "19_mockingjay"
+  ],
+  "exec_arguments": "",
+  "config": {
+    "env_file": "/home/dobin/repos/Mutagen-ICE/.env",
+    "python": "/usr/bin/python3",
+    "detonate_cmd": "/home/dobin/repos/detonatecmd.py",
+    "url": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "project": "procinj",
+    "runtime": 30,
+    "timeout": 1200,
+    "attempts": 1,
+    "retry_delay": 15,
+    "submission_poll_timeout": 300,
+    "drop_path": "",
+    "wait_absorber": true,
+    "build": true,
+    "git_commit": "ff4e7a4e59798fc482d239ad7ea5c7b16d77c8e6",
+    "adminpassword_set": false,
+    "profilepassword_set": false
+  },
+  "git": {
+    "commit": "ff4e7a4e59798fc482d239ad7ea5c7b16d77c8e6",
+    "branch": "master",
+    "dirty": true
+  },
+  "preflight": {
+    "profile": {
+      "name": "mde",
+      "connector": "Live",
+      "comment": "MDE",
+      "default_drop_path": "",
+      "edr_mde_configured": true
+    },
+    "available_profiles": [
+      "defender",
+      "mde"
+    ],
+    "health": {
+      "status": "healthy",
+      "service": "detonator-api",
+      "auth_enabled": false
+    }
+  },
+  "completed_techniques": [
+    "14_data_pointers",
+    "19_mockingjay"
+  ],
+  "interrupted": false
+}

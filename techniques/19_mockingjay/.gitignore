@@ -1,3 +1,5 @@
 app.exe
 embedded_shellcodes.h
 out/
+procinj19_fixture.dll
+embedded_fixture_dll.h

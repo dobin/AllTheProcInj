@@ -21,21 +21,25 @@ the pointer address is the same in the injector and target processes.
    `PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_VM_READ |
    PROCESS_QUERY_INFORMATION | SYNCHRONIZE` (no `PROCESS_CREATE_THREAD`) and
    reads the target's original pointer value.
-4. Three pieces are staged in the target:
+4. For a self-spawned victim, the injector waits for the per-PID ready event
+   (`Local\procinj14-ready-<pid>`) that the victim signals only after loading
+   `combase.dll` and resolving `NdrProxyForwardingFunction13`, avoiding a
+   loader race when checking the target's module list.
+5. Three pieces are staged in the target:
    - an RX code region containing a 180-byte PIC guard-check stub, a thread
      entry wrapper at `+0x100`, and the payload at `+0x200`;
    - an RW page containing a 32-bit completion state marker.
-5. The injector temporarily makes the pointer's page writable with
+6. The injector temporarily makes the pointer's page writable with
    `VirtualProtectEx`, writes the stub address to `__guard_check_icall_fptr`,
    restores the original `PAGE_READONLY` protection, and verifies the read-back.
-6. When the target performs a normal CFG-guarded COM proxy call, `combase.dll`
+7. When the target performs a normal CFG-guarded COM proxy call, `combase.dll`
    calls through the overwritten pointer into the stub. The stub preserves all
    volatile argument registers (including `rcx`, which holds the call target),
    restores the original pointer value via `VirtualProtect`, and calls
    `CreateThread` inside the target to run the payload through the thread
    wrapper. The wrapper sets `state = RUNNING`, calls the payload, then sets
    `state = DONE` and returns cleanly, exiting the new thread.
-7. The injector observes the stub's pointer restoration and the completion
+8. The injector observes the stub's pointer restoration and the completion
    marker, restores the pointer itself on failure paths, verifies the payload
    side effect, checks target stability, and frees the staged pages.
 

@@ -52,6 +52,7 @@
 #include <stddef.h>
 
 #include "embedded_shellcodes.h"
+#include "embedded_fixture_dll.h"
 
 #define DEFAULT_VICTIM_WAIT_MS 20000
 #define DEFAULT_TIMEOUT_MS      5000
@@ -143,7 +144,7 @@ static void usage(void)
         "       %*s [--shellcode FILE] [--victim-wait MS] [--timeout MS]\n"
         "       %*s [--dll NAME|PATH] [--section NAME] [--function NAME]\n"
         "       %*s [--rwx-offset OFFSET] [--victim-mode msys]\n"
-        "       %*s [--keep-victim] [--victim]\n"
+        "       %*s [--fixture-dll] [--keep-victim] [--victim]\n"
         "\n"
         "mechanism:\n"
         "  Mockingjay remote RWX-section shellcode. The injector finds an already\n"
@@ -170,6 +171,7 @@ static void usage(void)
         "  once it observes the patch; that trigger is a test harness and a real\n"
         "  target must provide its own normal execution of the overwritten code.\n"
         "  For --pid verify with create_temp_file and check %%TEMP%%\\<pid>.txt.\n"
+        "  --fixture-dll uses the embedded RWX-section test DLL even if msys is present.\n"
         "payloads:\n"
         "  print_message (default)  MutaGen-ICE on inherited stdout for a spawned\n"
         "                           victim (no programmatic stdout check for --pid)\n"
@@ -218,6 +220,70 @@ static void narrow_to_wide(const char *src, WCHAR *dst, size_t dst_chars)
     if (MultiByteToWideChar(CP_ACP, 0, src, -1, dst, (int)dst_chars) == 0) {
         dst[0] = 0;
     }
+}
+
+static int default_msys_available(void)
+{
+    WCHAR found[MAX_PATH];
+    static const WCHAR *fallbacks[] = {
+        L"C:\\Program Files\\Git\\usr\\bin\\msys-2.0.dll",
+        L"C:\\Program Files\\Git\\mingw64\\bin\\msys-2.0.dll",
+        L"C:\\msys64\\usr\\bin\\msys-2.0.dll",
+        L"C:\\msys64\\mingw64\\bin\\msys-2.0.dll"
+    };
+    size_t i;
+
+    if (SearchPathW(NULL, L"msys-2.0.dll", NULL, MAX_PATH, found, NULL) > 0) {
+        return 1;
+    }
+    for (i = 0; i < sizeof(fallbacks) / sizeof(fallbacks[0]); i++) {
+        DWORD attrs = GetFileAttributesW(fallbacks[i]);
+        if (attrs != INVALID_FILE_ATTRIBUTES &&
+            !(attrs & FILE_ATTRIBUTE_DIRECTORY)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int extract_fixture_dll(WCHAR *path_out, size_t path_chars)
+{
+    WCHAR temp_dir[MAX_PATH + 1];
+    DWORD n;
+    HANDLE f;
+    DWORD written = 0;
+
+    n = GetTempPathW(MAX_PATH + 1, temp_dir);
+    if (n == 0 || n > MAX_PATH) {
+        fprintf(stderr, "[-] GetTempPathW failed while extracting fixture DLL "
+                        "(error %lu)\n", GetLastError());
+        return 0;
+    }
+    if (swprintf(path_out, path_chars, L"%lsprocinj19-fixture-%lu.dll",
+                 temp_dir, (unsigned long)GetCurrentProcessId()) < 0) {
+        fprintf(stderr, "[-] fixture DLL path too long\n");
+        return 0;
+    }
+    DeleteFileW(path_out);
+    f = CreateFileW(path_out, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
+                    FILE_ATTRIBUTE_NORMAL, NULL);
+    if (f == INVALID_HANDLE_VALUE) {
+        fprintf(stderr, "[-] CreateFileW(fixture DLL '%ls') failed (error %lu)\n",
+                path_out, GetLastError());
+        return 0;
+    }
+    if (!WriteFile(f, embed_fixture_dll, (DWORD)embed_fixture_dll_len,
+                   &written, NULL) ||
+        written != (DWORD)embed_fixture_dll_len) {
+        fprintf(stderr, "[-] WriteFile(fixture DLL) failed (error %lu)\n",
+                GetLastError());
+        CloseHandle(f);
+        DeleteFileW(path_out);
+        return 0;
+    }
+    FlushFileBuffers(f);
+    CloseHandle(f);
+    return 1;
 }
 
 static BOOL spawn_victim(DWORD wait_ms, const WCHAR *dll_spec,
@@ -451,7 +517,9 @@ static HMODULE load_victim_dll(const WCHAR *dll_spec)
     if (_wcsicmp(wcs_basename(dll_spec), L"msys-2.0.dll") == 0) {
         static const WCHAR *fallbacks[] = {
             L"C:\\Program Files\\Git\\usr\\bin\\msys-2.0.dll",
-            L"C:\\Program Files\\Git\\mingw64\\bin\\msys-2.0.dll"
+            L"C:\\Program Files\\Git\\mingw64\\bin\\msys-2.0.dll",
+            L"C:\\msys64\\usr\\bin\\msys-2.0.dll",
+            L"C:\\msys64\\mingw64\\bin\\msys-2.0.dll"
         };
         size_t i;
         for (i = 0; i < sizeof(fallbacks) / sizeof(fallbacks[0]); i++) {
@@ -1073,6 +1141,10 @@ int main(int argc, char **argv)
     const char *victim_mode_name = "msys";
     const WCHAR *host_dll = DEFAULT_HOST_DLL;
     int host_dll_owned = 0;
+    int host_dll_is_default = 1;
+    int force_fixture = 0;
+    WCHAR fixture_path[MAX_PATH + 1];
+    int fixture_created = 0;
     const char *section_name = NULL;
     const char *function_name = DEFAULT_FUNCTION;
     int has_offset = 0;
@@ -1105,6 +1177,7 @@ int main(int argc, char **argv)
     int i;
 
     ZeroMemory(&pi, sizeof(pi));
+    fixture_path[0] = 0;
     ZeroMemory(&mod, sizeof(mod));
     ZeroMemory(&pe, sizeof(pe));
     ZeroMemory(&target, sizeof(target));
@@ -1140,6 +1213,7 @@ int main(int argc, char **argv)
             }
             host_dll = wide;
             host_dll_owned = 1;
+            host_dll_is_default = 0;
         } else if (strcmp(argv[i], "--section") == 0 && i + 1 < argc) {
             section_name = argv[++i];
         } else if (strcmp(argv[i], "--function") == 0 && i + 1 < argc) {
@@ -1153,6 +1227,8 @@ int main(int argc, char **argv)
             }
             rwx_offset = (DWORD)v;
             has_offset = 1;
+        } else if (strcmp(argv[i], "--fixture-dll") == 0) {
+            force_fixture = 1;
         } else if (strcmp(argv[i], "--keep-victim") == 0) {
             keep_victim = 1;
         } else if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) {
@@ -1182,6 +1258,19 @@ int main(int argc, char **argv)
         fprintf(stderr, "[-] refusing --payload exit_error with --pid: "
                         "exit_error is only allowed on a self-spawned victim\n");
         return 2;
+    }
+
+    if (target_pid == 0 && host_dll_is_default &&
+        (force_fixture || !default_msys_available())) {
+        if (!extract_fixture_dll(fixture_path, sizeof(fixture_path) / sizeof(fixture_path[0]))) {
+            fprintf(stderr, "[-] msys-2.0.dll is not installed and the embedded "
+                            "RWX-section fixture DLL could not be extracted\n");
+            goto cleanup;
+        }
+        fixture_created = 1;
+        host_dll = fixture_path;
+        printf("[*] using embedded RWX-section fixture DLL\n");
+        printf("[+] fixture DLL extracted to %ls\n", fixture_path);
     }
 
     printf("[*] Technique 19: Mockingjay (remote RWX-section shellcode)\n");
@@ -1511,12 +1600,20 @@ cleanup:
     if (spawned && !keep_victim) {
         if (!process_exited && pi.hProcess) {
             TerminateProcess(pi.hProcess, 0);
+            WaitForSingleObject(pi.hProcess, 1000);
         }
         if (pi.hThread)  CloseHandle(pi.hThread);
         if (pi.hProcess) CloseHandle(pi.hProcess);
     } else if (spawned && pi.hThread) {
         CloseHandle(pi.hThread);
         if (pi.hProcess) CloseHandle(pi.hProcess);
+    }
+
+    if (fixture_created) {
+        if (!DeleteFileW(fixture_path)) {
+            fprintf(stderr, "[-] could not delete temporary fixture DLL %ls "
+                            "(error %lu)\n", fixture_path, GetLastError());
+        }
     }
 
     if (sc_owned) {
