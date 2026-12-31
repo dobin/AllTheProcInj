@@ -17,6 +17,8 @@ By default an injector spawns its own benign victim, injects a test payload
 (`print_message`, `create_temp_file`, or `exit_error`), verifies execution, and
 cleans up. Use `--pid PID` to target an already-running process.
 
+[Results vs MDE](results/run-20261231-124323/summary.md)
+
 
 ## Technique gathering
 
