@@ -943,6 +943,22 @@ int main(int argc, char **argv)
     }
     printf("[+] OpenProcess: success\n");
 
+    /* Remove any stale side-effect marker so verification cannot false-pass. */
+    if (result_check && strcmp(result_check, "create_temp_file") == 0) {
+        WCHAR temp_dir[MAX_PATH + 1];
+        WCHAR stale[MAX_PATH + 64];
+        DWORD n = GetTempPathW(MAX_PATH, temp_dir);
+        if (n == 0 || n >= MAX_PATH) {
+            fprintf(stderr, "[-] GetTempPathW failed; cannot verify create_temp_file\n");
+            goto cleanup;
+        }
+        swprintf(stale, sizeof(stale) / sizeof(stale[0]),
+                 L"%ls%lu.txt", temp_dir, (unsigned long)target_pid);
+        if (DeleteFileW(stale)) {
+            printf("[*] removed pre-existing temp marker %ls\n", stale);
+        }
+    }
+
     /* Parse target host module .text and pick the stomping region. */
     if (!parse_remote_text(h_proc, mod.base, &text)) {
         goto cleanup;
@@ -1175,16 +1191,18 @@ int main(int argc, char **argv)
             goto cleanup;
         }
         n = GetTempPathW(MAX_PATH, temp_dir);
-        if (n > 0 && n < MAX_PATH) {
-            swprintf(path, sizeof(path) / sizeof(path[0]),
-                     L"%ls%lu.txt", temp_dir, (unsigned long)target_pid);
-            if (GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES) {
-                wprintf(L"[+] verified temp file created: %ls\n", path);
-            } else {
-                fprintf(stderr, "[-] expected temp file not found for pid %lu\n",
-                        (unsigned long)target_pid);
-                goto cleanup;
-            }
+        if (n == 0 || n >= MAX_PATH) {
+            fprintf(stderr, "[-] GetTempPathW failed; cannot verify create_temp_file\n");
+            goto cleanup;
+        }
+        swprintf(path, sizeof(path) / sizeof(path[0]),
+                 L"%ls%lu.txt", temp_dir, (unsigned long)target_pid);
+        if (GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES) {
+            wprintf(L"[+] verified temp file created: %ls\n", path);
+        } else {
+            fprintf(stderr, "[-] expected temp file not found for pid %lu\n",
+                    (unsigned long)target_pid);
+            goto cleanup;
         }
     } else if (result_check && strcmp(result_check, "exit_error") == 0) {
         if (!process_exited) {

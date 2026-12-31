@@ -1529,14 +1529,24 @@ int main(int argc, char **argv)
             ReadProcessMemory(h_proc, (LPCVOID)(ULONG_PTR)cand.rsp,
                               &current, sizeof(current), &rd) &&
             rd == sizeof(current)) {
-            if (WriteProcessMemory(h_proc, (LPVOID)(ULONG_PTR)cand.rsp,
-                                   &cand.ret, sizeof(cand.ret), &written) &&
-                written == sizeof(cand.ret)) {
-                printf("[*] timeout cleanup: restored stack return slot 0x%p to original 0x%p\n",
+            if (current == stub_entry) {
+                if (WriteProcessMemory(h_proc, (LPVOID)(ULONG_PTR)cand.rsp,
+                                       &cand.ret, sizeof(cand.ret), &written) &&
+                    written == sizeof(cand.ret)) {
+                    printf("[*] timeout cleanup: restored stack return slot 0x%p to original 0x%p\n",
+                           (void *)(ULONG_PTR)cand.rsp, (void *)(ULONG_PTR)cand.ret);
+                } else {
+                    fprintf(stderr, "[-] timeout cleanup: failed to restore stack return slot "
+                                    "(error %lu)\n", GetLastError());
+                }
+            } else if (current == cand.ret) {
+                printf("[*] timeout cleanup: stack return slot 0x%p already holds original 0x%p\n",
                        (void *)(ULONG_PTR)cand.rsp, (void *)(ULONG_PTR)cand.ret);
             } else {
-                fprintf(stderr, "[-] timeout cleanup: failed to restore stack return slot "
-                                "(error %lu)\n", GetLastError());
+                fprintf(stderr, "[-] timeout cleanup: stack return slot 0x%p changed to 0x%p "
+                                "(expected stub 0x%p); not overwriting\n",
+                        (void *)(ULONG_PTR)cand.rsp, (void *)(ULONG_PTR)current,
+                        (void *)(ULONG_PTR)stub_entry);
             }
         }
         /* Thread may already have popped the return address, so leave the remote
