@@ -1,0 +1,160 @@
+{
+  "technique": {
+    "id": 9,
+    "name": "9_thread_name_calling",
+    "short_name": "thread_name_calling",
+    "path": "/home/dobin/repos/procinj/techniques/9_thread_name_calling",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/9_thread_name_calling/app.exe",
+    "exe_sha256": "b402c242f91be9fc91928c545437af75167ede2c98fb94984b63b451f9e70fa5",
+    "exe_size": 75776,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T12:12:33+00:00",
+    "finished_at": "2026-12-31T12:16:33+00:00",
+    "duration_s": 240.095,
+    "submission_id": 68,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": true,
+    "verdict": "detected",
+    "status": "virus",
+    "detection_stage": "execution",
+    "execution_started": true,
+    "alert_count": 2,
+    "mde_cloud_alert_count": 2,
+    "defender_local_alert_count": 0,
+    "alerts": [
+      {
+        "source": "MDE Cloud Plugin",
+        "title": "A process was injected with potentially malicious code",
+        "severity": "medium",
+        "category": "PrivilegeEscalation, DefenseEvasion, Execution, Stealth",
+        "detection_source": "microsoftDefenderForEndpoint",
+        "detected_at": "2026-12-31T12:12:50.895119",
+        "alert_id": "daf3b7bb44-7ff8-41dd-b4d1-655a0de4f0a5_1"
+      },
+      {
+        "source": "MDE Cloud Plugin",
+        "title": "A process was injected with potentially malicious code",
+        "severity": "medium",
+        "category": "PrivilegeEscalation, DefenseEvasion, Execution, Stealth",
+        "detection_source": "microsoftDefenderForEndpoint",
+        "detected_at": "2026-12-31T12:12:38.560371",
+        "alert_id": "dadfb337b7-5e79-40c7-ba73-83e7c5efa33b_1"
+      }
+    ]
+  },
+  "execution_evidence": {
+    "technique_verified": true,
+    "expected_patterns": [
+      "\\[\\+\\] verified print_message output: MutaGen-ICE"
+    ],
+    "matched_patterns": [
+      "\\[\\+\\] verified print_message output: MutaGen-ICE"
+    ],
+    "failure_lines": [],
+    "warning_lines": [],
+    "stdout_length": 1507,
+    "stderr_length": 0,
+    "process_output_present": true,
+    "process_output_parse_mode": "json",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [
+      {
+        "pid": 9004,
+        "stdout_length": 1507,
+        "stderr_length": 0
+      }
+    ],
+    "agent_stdout_length": 1507,
+    "agent_stderr_length": 0,
+    "submission_status": "finished",
+    "agent_phase": "finished",
+    "absorber_status": "finished",
+    "edr_verdict": "detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/9_thread_name_calling/app.exe",
+    "dropPath": "",
+    "droppedFileName": "jrpb_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 68,
+    "status": "virus",
+    "pid": null,
+    "detectionStage": "execution",
+    "executionStarted": true,
+    "detectionEvidence": "edr_verdict",
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [
+      {
+        "id": 51,
+        "alert_id": "daf3b7bb44-7ff8-41dd-b4d1-655a0de4f0a5_1",
+        "source": "MDE Cloud Plugin",
+        "title": "A process was injected with potentially malicious code",
+        "severity": "medium",
+        "category": "PrivilegeEscalation, DefenseEvasion, Execution, Stealth",
+        "detection_source": "microsoftDefenderForEndpoint",
+        "detected_at": "2026-12-31T12:12:50.895119",
+        "additional_data": {},
+        "raw": "{\"id\": \"daf3b7bb44-7ff8-41dd-b4d1-655a0de4f0a5_1\", \"providerAlertId\": \"f3b7bb44-7ff8-41dd-b4d1-655a0de4f0a5_1\", \"incidentId\": \"133\", \"status\": \"new\", \"severity\": \"medium\", \"classification\": null, \"determination\": null, \"serviceSource\": \"microsoftDefenderForEndpoint\", \"detectionSource\": \"microsoftDefenderForEndpoint\", \"productName\": \"Microsoft Defender for Endpoint\", \"detectorId\": \"1535feae-860c-405d-80a2-c49e33394c85\", \"tenantId\": \"8545957c-e5e0-4cb6-9015-889779522ac6\", \"title\": \"A process was injected with potentially malicious code\", \"description\": \"A process has injected code into another process, indicating suspicious code being run in the target process memory. Injection is often used to hide malicious code execution within a trusted process. \\nAs a result, the target process may exhibit abnormal behaviors such as opening a listening port or connecting to a command and control server.\", \"recommendedActions\": \"1. Investigate the machine's timeline for any other indicators around the time of this alert \\n2. Validate contextual information about the relevant components such as file prevalence, other machines it was observed on etc. \\n3. Contact the machine's user to verify whether they received an email with a suspicious attachment or link around the time of the alert.\\n4. Run a full malware scan on the machine, this may reveal additional related components. \\n5. Consider submitting the relevant file(s) for deep analysis for detailed behavioral information. \\n6. If initial investigation confirms suspicions, contact your incident response team for forensic analysis.\", \"category\": \"DefenseEvasion\", \"categories\": [\"PrivilegeEscalation\", \"DefenseEvasion\", \"Execution\", \"Stealth\"], \"assignedTo\": null, \"alertWebUrl\": \"https://security.microsoft.com/alerts/daf3b7bb44-7ff8-41dd-b4d1-655a0de4f0a5_1?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"incidentWebUrl\": \"https://security.microsoft.com/incident2/133/overview?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"actorDisplayName\": null, \"threatDisplayName\": null, \"threatFamilyName\": null, \"mitreTechniques\": [\"T1055\", \"T1055.001\", \"T1055.002\", \"T1055.003\", \"T1055.004\", \"T1055.012\", \"T1059.001\", \"T1106\", \"T1218.013\"], \"createdDateTime\": \"2026-12-31T12:15:05.9Z\", \"lastUpdateDateTime\": \"2026-12-31T12:15:06.8766667Z\", \"resolvedDateTime\": null, \"firstActivityDateTime\": \"2026-12-31T12:12:50.8951195Z\", \"lastActivityDateTime\": \"2026-12-31T12:12:50.8951195Z\", \"systemTags\": [\"Critical asset\"], \"alertPolicyId\": null, \"investigationState\": \"unsupportedAlertType\", \"comments\": [], \"customDetails\": {}, \"evidence\": [{\"@odata.type\": \"#microsoft.graph.security.deviceEvidence\", \"createdDateTime\": \"2026-12-31T12:15:06.0433333Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [\"PrimaryDevice\"], \"tags\": [], \"firstSeenDateTime\": \"2026-12-22T16:51:22.7590731Z\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"azureAdDeviceId\": \"707130f4-bb17-44d5-b73c-ed4284130eec\", \"deviceDnsName\": \"desktop-ckaucfi\", \"hostName\": \"desktop-ckaucfi\", \"ntDomain\": null, \"dnsDomain\": null, \"osPlatform\": \"Windows11\", \"osBuild\": 22000, \"version\": \"21H2\", \"healthStatus\": \"active\", \"riskScore\": \"none\", \"rbacGroupId\": 230559, \"rbacGroupName\": \"devgrp1\", \"onboardingStatus\": \"onboarded\", \"defenderAvStatus\": \"unknown\", \"lastIpAddress\": \"192.168.88.15\", \"lastExternalIpAddress\": \"212.51.147.113\", \"ipInterfaces\": [\"192.168.88.15\"], \"vmMetadata\": null, \"loggedOnUsers\": [], \"resourceAccessEvents\": []}, {\"@odata.type\": \"#microsoft.graph.security.userEvidence\", \"createdDateTime\": \"2026-12-31T12:15:06.0433333Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [\"Critical asset\"], \"stream\": null, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:15:06.0433333Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 9004, \"parentProcessId\": 5156, \"processCommandLine\": \"\\\"jrpb_app.exe\\\"\", \"processCreationDateTime\": \"2026-12-31T12:12:48.8236312Z\", \"parentProcessCreationDateTime\": \"2026-12-29T18:49:28.5457566Z\", \"detectionStatus\": \"detected\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"fd860bec8bb5ff87b81291fe8f9bb2dedaf8b280\", \"sha256\": \"b402c242f91be9fc91928c545437af75167ede2c98fb94984b63b451f9e70fa5\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"jrpb_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 75776, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DetonatorAgent.exe\", \"filePath\": \"C:\\\\DetonatorAgent\", \"fileSize\": 151552, \"filePublisher\": \"DetonatorAgent\", \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:15:06.0433333Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 252, \"parentProcessId\": 9004, \"processCommandLine\": \"\\\"jrpb_app.exe\\\" --victim --victim-wait 20000 --victim-mode sleep\", \"processCreationDateTime\": \"2026-12-31T12:12:48.8738767Z\", \"parentProcessCreationDateTime\": \"2026-12-31T12:12:48.8236312Z\", \"detectionStatus\": \"detected\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"fd860bec8bb5ff87b81291fe8f9bb2dedaf8b280\", \"sha256\": \"b402c242f91be9fc91928c545437af75167ede2c98fb94984b63b451f9e70fa5\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"jrpb_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 75776, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"jrpb_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 75776, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}], \"additionalData\": {}}",
+        "created_at": "2026-12-31T12:15:10.414332"
+      },
+      {
+        "id": 52,
+        "alert_id": "dadfb337b7-5e79-40c7-ba73-83e7c5efa33b_1",
+        "source": "MDE Cloud Plugin",
+        "title": "A process was injected with potentially malicious code",
+        "severity": "medium",
+        "category": "PrivilegeEscalation, DefenseEvasion, Execution, Stealth",
+        "detection_source": "microsoftDefenderForEndpoint",
+        "detected_at": "2026-12-31T12:12:38.560371",
+        "additional_data": {},
+        "raw": "{\"id\": \"dadfb337b7-5e79-40c7-ba73-83e7c5efa33b_1\", \"providerAlertId\": \"dfb337b7-5e79-40c7-ba73-83e7c5efa33b_1\", \"incidentId\": \"133\", \"status\": \"new\", \"severity\": \"medium\", \"classification\": null, \"determination\": null, \"serviceSource\": \"microsoftDefenderForEndpoint\", \"detectionSource\": \"microsoftDefenderForEndpoint\", \"productName\": \"Microsoft Defender for Endpoint\", \"detectorId\": \"1535feae-860c-405d-80a2-c49e33394c85\", \"tenantId\": \"8545957c-e5e0-4cb6-9015-889779522ac6\", \"title\": \"A process was injected with potentially malicious code\", \"description\": \"A process has injected code into another process, indicating suspicious code being run in the target process memory. Injection is often used to hide malicious code execution within a trusted process. \\nAs a result, the target process may exhibit abnormal behaviors such as opening a listening port or connecting to a command and control server.\", \"recommendedActions\": \"1. Investigate the machine's timeline for any other indicators around the time of this alert \\n2. Validate contextual information about the relevant components such as file prevalence, other machines it was observed on etc. \\n3. Contact the machine's user to verify whether they received an email with a suspicious attachment or link around the time of the alert.\\n4. Run a full malware scan on the machine, this may reveal additional related components. \\n5. Consider submitting the relevant file(s) for deep analysis for detailed behavioral information. \\n6. If initial investigation confirms suspicions, contact your incident response team for forensic analysis.\", \"category\": \"DefenseEvasion\", \"categories\": [\"PrivilegeEscalation\", \"DefenseEvasion\", \"Execution\", \"Stealth\"], \"assignedTo\": null, \"alertWebUrl\": \"https://security.microsoft.com/alerts/dadfb337b7-5e79-40c7-ba73-83e7c5efa33b_1?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"incidentWebUrl\": \"https://security.microsoft.com/incident2/133/overview?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"actorDisplayName\": null, \"threatDisplayName\": null, \"threatFamilyName\": null, \"mitreTechniques\": [\"T1055\", \"T1055.001\", \"T1055.002\", \"T1055.003\", \"T1055.004\", \"T1055.005\", \"T1055.012\", \"T1059.001\", \"T1106\", \"T1218.013\"], \"createdDateTime\": \"2026-12-31T12:15:08.41Z\", \"lastUpdateDateTime\": \"2026-12-31T12:15:09.04Z\", \"resolvedDateTime\": null, \"firstActivityDateTime\": \"2026-12-31T12:12:38.5603715Z\", \"lastActivityDateTime\": \"2026-12-31T12:12:50.8951233Z\", \"systemTags\": [\"Critical asset\"], \"alertPolicyId\": null, \"investigationState\": \"unsupportedAlertType\", \"comments\": [], \"customDetails\": {}, \"evidence\": [{\"@odata.type\": \"#microsoft.graph.security.deviceEvidence\", \"createdDateTime\": \"2026-12-31T12:15:08.49Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [\"PrimaryDevice\"], \"tags\": [], \"firstSeenDateTime\": \"2026-12-22T16:51:22.7590731Z\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"azureAdDeviceId\": \"707130f4-bb17-44d5-b73c-ed4284130eec\", \"deviceDnsName\": \"desktop-ckaucfi\", \"hostName\": \"desktop-ckaucfi\", \"ntDomain\": null, \"dnsDomain\": null, \"osPlatform\": \"Windows11\", \"osBuild\": 22000, \"version\": \"21H2\", \"healthStatus\": \"active\", \"riskScore\": \"none\", \"rbacGroupId\": 230559, \"rbacGroupName\": \"devgrp1\", \"onboardingStatus\": \"onboarded\", \"defenderAvStatus\": \"unknown\", \"lastIpAddress\": \"192.168.88.15\", \"lastExternalIpAddress\": \"212.51.147.113\", \"ipInterfaces\": [], \"vmMetadata\": null, \"loggedOnUsers\": [], \"resourceAccessEvents\": []}, {\"@odata.type\": \"#microsoft.graph.security.userEvidence\", \"createdDateTime\": \"2026-12-31T12:15:08.49Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [\"Critical asset\"], \"stream\": null, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.fileEvidence\", \"createdDateTime\": \"2026-12-31T12:15:08.49Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"detectionStatus\": \"detected\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"fileDetails\": {\"sha1\": \"fd860bec8bb5ff87b81291fe8f9bb2dedaf8b280\", \"sha256\": \"b402c242f91be9fc91928c545437af75167ede2c98fb94984b63b451f9e70fa5\", \"md5\": \"2ee63ca8b4c9a5c8ceadf480ed61b979\", \"sha256Ac\": null, \"fileName\": \"jrpb_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 75776, \"filePublisher\": null, \"signer\": null, \"issuer\": null}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:15:08.49Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 5156, \"parentProcessId\": 9052, \"processCommandLine\": \"\\\"DetonatorAgent.exe\\\"\", \"processCreationDateTime\": \"2026-12-29T18:49:28.5457566Z\", \"parentProcessCreationDateTime\": \"2026-12-25T19:03:22.3358059Z\", \"detectionStatus\": \"detected\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"924a50ce3664f35695df443cdc3862f9cc55d77b\", \"sha256\": \"fab89311de0449c4a9809349d630e543c6f6d6bc4636568a9e601bb117c1fe42\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DetonatorAgent.exe\", \"filePath\": \"C:\\\\DetonatorAgent\", \"fileSize\": 151552, \"filePublisher\": \"DetonatorAgent\", \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"powershell.exe\", \"filePath\": \"\\\\Device\\\\HarddiskVolume3\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\", \"fileSize\": null, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:15:08.49Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 9004, \"parentProcessId\": 5156, \"processCommandLine\": \"\\\"jrpb_app.exe\\\"\", \"processCreationDateTime\": \"2026-12-31T12:12:48.8236312Z\", \"parentProcessCreationDateTime\": \"2026-12-29T18:49:28.5457566Z\", \"detectionStatus\": \"detected\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"fd860bec8bb5ff87b81291fe8f9bb2dedaf8b280\", \"sha256\": \"b402c242f91be9fc91928c545437af75167ede2c98fb94984b63b451f9e70fa5\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"jrpb_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 75776, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DetonatorAgent.exe\", \"filePath\": \"C:\\\\DetonatorAgent\", \"fileSize\": 151552, \"filePublisher\": \"DetonatorAgent\", \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:15:08.49Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 252, \"parentProcessId\": 9004, \"processCommandLine\": \"\\\"jrpb_app.exe\\\" --victim --victim-wait 20000 --victim-mode sleep\", \"processCreationDateTime\": \"2026-12-31T12:12:48.8738767Z\", \"parentProcessCreationDateTime\": \"2026-12-31T12:12:48.8236312Z\", \"detectionStatus\": \"detected\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"fd860bec8bb5ff87b81291fe8f9bb2dedaf8b280\", \"sha256\": \"b402c242f91be9fc91928c545437af75167ede2c98fb94984b63b451f9e70fa5\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"jrpb_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 75776, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"jrpb_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 75776, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}], \"additionalData\": {}}",
+        "created_at": "2026-12-31T12:15:10.414334"
+      }
+    ],
+    "alert_count": 2,
+    "detected": true,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "9_thread_name_calling/attempt-01",
+    "command": "9_thread_name_calling/attempt-01/command.json",
+    "oracle_stdout": "9_thread_name_calling/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "9_thread_name_calling/attempt-01/oracle_stderr.txt",
+    "oracle_result": "9_thread_name_calling/attempt-01/oracle_result.json",
+    "submission": "9_thread_name_calling/attempt-01/submission.json",
+    "process_output_raw": "9_thread_name_calling/attempt-01/process_output_raw.txt",
+    "process_stdout": "9_thread_name_calling/attempt-01/process_stdout.txt",
+    "process_stderr": "9_thread_name_calling/attempt-01/process_stderr.txt",
+    "alerts": "9_thread_name_calling/attempt-01/alerts.json",
+    "alerts_dir": "9_thread_name_calling/attempt-01/alerts",
+    "server_logs": "9_thread_name_calling/attempt-01/server_logs.txt",
+    "agent_logs": "9_thread_name_calling/attempt-01/agent_logs.txt",
+    "rededr_events": "9_thread_name_calling/attempt-01/rededr_events.txt",
+    "rededr_logs": "9_thread_name_calling/attempt-01/rededr_logs.txt",
+    "binary_copy": "9_thread_name_calling/app.exe"
+  }
+}

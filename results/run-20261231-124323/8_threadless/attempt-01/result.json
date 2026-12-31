@@ -1,0 +1,114 @@
+{
+  "technique": {
+    "id": 8,
+    "name": "8_threadless",
+    "short_name": "threadless",
+    "path": "/home/dobin/repos/procinj/techniques/8_threadless",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/8_threadless/app.exe",
+    "exe_sha256": "9f8acc22c24da81c43f0fca3c15b9c33507f2622a6ca839c75ea60980051d972",
+    "exe_size": 77824,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T12:08:35+00:00",
+    "finished_at": "2026-12-31T12:12:33+00:00",
+    "duration_s": 238.035,
+    "submission_id": 67,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": false,
+    "verdict": "not_detected",
+    "status": "ok",
+    "detection_stage": null,
+    "execution_started": true,
+    "alert_count": 0,
+    "mde_cloud_alert_count": 0,
+    "defender_local_alert_count": 0,
+    "alerts": []
+  },
+  "execution_evidence": {
+    "technique_verified": true,
+    "expected_patterns": [
+      "\\[\\+\\] print_message executed \\(output appears on inherited stdout\\)"
+    ],
+    "matched_patterns": [
+      "\\[\\+\\] print_message executed \\(output appears on inherited stdout\\)"
+    ],
+    "failure_lines": [],
+    "warning_lines": [],
+    "stdout_length": 2457,
+    "stderr_length": 0,
+    "process_output_present": true,
+    "process_output_parse_mode": "json",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [
+      {
+        "pid": 8484,
+        "stdout_length": 2457,
+        "stderr_length": 0
+      }
+    ],
+    "agent_stdout_length": 2457,
+    "agent_stderr_length": 0,
+    "submission_status": "finished",
+    "agent_phase": "finished",
+    "absorber_status": "finished",
+    "edr_verdict": "not_detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/8_threadless/app.exe",
+    "dropPath": "",
+    "droppedFileName": "QhvB_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 67,
+    "status": "ok",
+    "pid": null,
+    "detectionStage": null,
+    "executionStarted": true,
+    "detectionEvidence": null,
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [],
+    "alert_count": 0,
+    "detected": false,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "not_detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "8_threadless/attempt-01",
+    "command": "8_threadless/attempt-01/command.json",
+    "oracle_stdout": "8_threadless/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "8_threadless/attempt-01/oracle_stderr.txt",
+    "oracle_result": "8_threadless/attempt-01/oracle_result.json",
+    "submission": "8_threadless/attempt-01/submission.json",
+    "process_output_raw": "8_threadless/attempt-01/process_output_raw.txt",
+    "process_stdout": "8_threadless/attempt-01/process_stdout.txt",
+    "process_stderr": "8_threadless/attempt-01/process_stderr.txt",
+    "alerts": "8_threadless/attempt-01/alerts.json",
+    "alerts_dir": "8_threadless/attempt-01/alerts",
+    "server_logs": "8_threadless/attempt-01/server_logs.txt",
+    "agent_logs": "8_threadless/attempt-01/agent_logs.txt",
+    "rededr_events": "8_threadless/attempt-01/rededr_events.txt",
+    "rededr_logs": "8_threadless/attempt-01/rededr_logs.txt",
+    "binary_copy": "8_threadless/app.exe"
+  }
+}

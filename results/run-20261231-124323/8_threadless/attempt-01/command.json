@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "/home/dobin/repos/detonatecmd.py",
+    "--url",
+    "http://192.168.88.12:8000",
+    "--profile",
+    "mde",
+    "--runtime",
+    "30",
+    "--project",
+    "procinj",
+    "--file-comment",
+    "procinj 8_threadless (632d9997e6b6) payload-args=default",
+    "--submission-comment",
+    "procinj MDE test 8_threadless attempt 1",
+    "--wait-absorber",
+    "--json",
+    "/home/dobin/repos/procinj/results/run-20261231-124323/8_threadless/app.exe"
+  ],
+  "started_at": "2026-12-31T12:08:35+00:00",
+  "finished_at": "2026-12-31T12:12:33+00:00",
+  "returncode": 0,
+  "timed_out": false
+}

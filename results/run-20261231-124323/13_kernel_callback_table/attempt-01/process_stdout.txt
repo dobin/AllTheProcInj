@@ -1,0 +1,21 @@
+[*] Technique 13: KernelCallbackTable injection
+[*] required precondition: GUI target with user32.dll loaded, non-NULL PEB+0x58 KernelCallbackTable, and a top-level window for WM_COPYDATA (lab victim --victim-mode window provides this)
+[+] payload: print_message (397 bytes)
+[+] spawned victim pid=8196
+[*] lab victim precondition: --victim-mode window creates a hidden top-level window and pumps messages for WM_COPYDATA (test harness only)
+[+] target pid: 8196 (spawned victim)
+[+] target window: hwnd=0x00000000004401d8 class=procinj13_kct_window tid=4612
+[+] OpenProcess: success (no PROCESS_CREATE_THREAD)
+[+] target PEB: 0x249e3c0000
+[+] KernelCallbackTable: 0x7ff912ca6000 (PEB+0x58)
+[+] callback slot[0] at 0x7ff912ca6000: original=0x7ff912c14f20 (USER32.dll, executable)
+[+] staged stub=0x163ef420000 (55 bytes) payload=0x163ef420100 (397 bytes, RX)
+[+] staged state marker at 0x163ef430100 (RW)
+[+] KernelCallbackTable[0]: 0x7ff912c14f20 -> 0x163ef420000
+[*] waiting up to 5000 ms for WM_COPYDATA callback dispatch
+MutaGen-ICE
+[+] SendMessageTimeoutW(WM_COPYDATA): returned result=0x0
+[+] payload completion marker observed (state=DONE) after 0 ms
+[+] restored KernelCallbackTable[0] = 0x7ff912c14f20
+[+] print_message payload completed (state=DONE)
+[+] target process still running and stable

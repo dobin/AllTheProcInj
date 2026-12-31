@@ -1,0 +1,97 @@
+[2026-12-31 12:32:32.133 UTC] information: Exec: Execute request received for file: QiDy_app.exe
+[2026-12-31 12:32:32.134 UTC] information: Exec: Using execution type: exec
+[2026-12-31 12:32:32.134 UTC] information: Defender Plugin: Started Windows Defender EDR log collection at 2026-12-31T12:32:32.134
+[2026-12-31 12:32:32.135 UTC] information: Exec: Writing file: C:\Users\Public\Downloads\QiDy_app.exe
+[2026-12-31 12:32:32.135 UTC] information: Writing malware to: C:\Users\Public\Downloads\QiDy_app.exe, xorkey: 234
+[2026-12-31 12:32:32.136 UTC] information: Successfully wrote malware to: C:\Users\Public\Downloads\QiDy_app.exe
+[2026-12-31 12:32:32.137 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:32.137285000Z
+[2026-12-31 12:32:32.165 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:32.166 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:32.403 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:32.403109000Z
+[2026-12-31 12:32:32.411 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:32.411 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:32.668 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:32.668635000Z
+[2026-12-31 12:32:32.676 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:32.682 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:32.948 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:32.948499000Z
+[2026-12-31 12:32:32.958 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:32.959 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:33.201 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:33.201250000Z
+[2026-12-31 12:32:33.209 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:33.210 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:33.452 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:33.452442000Z
+[2026-12-31 12:32:33.464 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:33.464 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:33.703 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:33.703728000Z
+[2026-12-31 12:32:33.713 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:33.714 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:33.954 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:33.954923000Z
+[2026-12-31 12:32:33.964 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:33.965 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:34.205 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:34.205885000Z
+[2026-12-31 12:32:34.214 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:34.214 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:34.457 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:34.457530000Z
+[2026-12-31 12:32:34.466 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:34.467 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:34.708 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:34.708306000Z
+[2026-12-31 12:32:34.716 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:34.716 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:34.959 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:34.959920000Z
+[2026-12-31 12:32:34.968 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:34.968 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:35.132 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:35.132278000Z
+[2026-12-31 12:32:35.140 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:35.140 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:35.141 UTC] information: Executing malware: C:\Users\Public\Downloads\QiDy_app.exe with args: 
+[2026-12-31 12:32:42.645 UTC] information: Process started successfully with PID: 3844
+[2026-12-31 12:32:42.646 UTC] information: Exec: Malware executed successfully with PID: 3844
+[2026-12-31 12:32:42.715 UTC] information: Process 3844 completed. Stdout length: 721, Stderr length: 156
+[2026-12-31 12:32:45.658 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:45.658151000Z
+[2026-12-31 12:32:45.666 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:45.667 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:48.671 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:48.671531000Z
+[2026-12-31 12:32:48.679 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:48.680 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:51.683 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:51.683465000Z
+[2026-12-31 12:32:51.691 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:51.692 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:54.695 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:54.695487000Z
+[2026-12-31 12:32:54.704 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:54.705 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:32:57.709 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:32:57.709374000Z
+[2026-12-31 12:32:57.717 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:32:57.718 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:00.722 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:00.722860000Z
+[2026-12-31 12:33:00.731 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:00.731 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:03.735 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:03.735137000Z
+[2026-12-31 12:33:03.744 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:03.744 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:06.748 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:06.748471000Z
+[2026-12-31 12:33:06.756 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:06.756 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:09.760 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:09.760547000Z
+[2026-12-31 12:33:09.771 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:09.772 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:12.776 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:12.776112000Z
+[2026-12-31 12:33:12.784 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:12.784 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:12.799 UTC] information: Exec: Kill request received
+[2026-12-31 12:33:15.803 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:15.803706000Z
+[2026-12-31 12:33:15.811 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:15.812 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:18.815 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:18.815407000Z
+[2026-12-31 12:33:18.826 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:18.827 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:21.832 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:21.832457000Z
+[2026-12-31 12:33:21.840 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:21.840 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:22.844 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:22.844242000Z
+[2026-12-31 12:33:22.854 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:22.854 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:22.858 UTC] information: Defender Plugin: Stopping Windows Defender EDR log collection at 2026-12-31T12:33:22.858
+[2026-12-31 12:33:22.859 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T12:32:32.000000000Z to 2026-12-31T12:33:22.858696000Z
+[2026-12-31 12:33:22.868 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 12:33:22.869 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 12:33:22.877 UTC] information: LogsController: Retrieving agent logs

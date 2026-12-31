@@ -1,0 +1,130 @@
+{
+  "technique": {
+    "id": 3,
+    "name": "3_apc_queue",
+    "short_name": "apc_queue",
+    "path": "/home/dobin/repos/procinj/techniques/3_apc_queue",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/3_apc_queue/app.exe",
+    "exe_sha256": "faf370904827dfa1915087a9fc7784d2e136bfebfd53f0a7d90dce627172e80f",
+    "exe_size": 72192,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T11:50:01+00:00",
+    "finished_at": "2026-12-31T11:53:20+00:00",
+    "duration_s": 198.888,
+    "submission_id": 62,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": true,
+    "verdict": "file_detected",
+    "status": "virus",
+    "detection_stage": "write",
+    "execution_started": false,
+    "alert_count": 1,
+    "mde_cloud_alert_count": 0,
+    "defender_local_alert_count": 1,
+    "alerts": [
+      {
+        "source": "Defender Local",
+        "title": "Trojan:Win32/Wacatac.C!ml",
+        "severity": "Severe",
+        "category": "Trojan",
+        "detection_source": "Real-Time Protection",
+        "detected_at": "2026-12-31T12:50:06.514000",
+        "alert_id": "{7E187076-6EBB-4C88-9A23-5C7832625B4B}"
+      }
+    ]
+  },
+  "execution_evidence": {
+    "technique_verified": false,
+    "expected_patterns": [
+      "\\[\\+\\] verified print_message output: MutaGen-ICE"
+    ],
+    "matched_patterns": [],
+    "failure_lines": [],
+    "warning_lines": [],
+    "stdout_length": 0,
+    "stderr_length": 0,
+    "process_output_present": false,
+    "process_output_parse_mode": "json-no-output",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [],
+    "agent_stdout_length": null,
+    "agent_stderr_length": null,
+    "submission_status": "finished",
+    "agent_phase": "no_execution",
+    "absorber_status": "finished",
+    "edr_verdict": "file_detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/3_apc_queue/app.exe",
+    "dropPath": "",
+    "droppedFileName": "uVBj_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 62,
+    "status": "virus",
+    "pid": null,
+    "detectionStage": "write",
+    "executionStarted": false,
+    "detectionEvidence": "edr_verdict",
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [
+      {
+        "id": 49,
+        "alert_id": "{7E187076-6EBB-4C88-9A23-5C7832625B4B}",
+        "source": "Defender Local",
+        "title": "Trojan:Win32/Wacatac.C!ml",
+        "severity": "Severe",
+        "category": "Trojan",
+        "detection_source": "Real-Time Protection",
+        "detected_at": "2026-12-31T12:50:06.514000",
+        "additional_data": null,
+        "raw": "{\"Product Name\":\"Microsoft Defender Antivirus\",\"Product Version\":\"4.18.26110.10\",\"Detection ID\":\"{7E187076-6EBB-4C88-9A23-5C7832625B4B}\",\"Detection Time\":\"2026-12-31T11:50:06.514Z\",\"Unused\":\"\",\"Unused2\":\"\",\"Threat ID\":\"2147749372\",\"Threat Name\":\"Trojan:Win32/Wacatac.C!ml\",\"Severity ID\":\"5\",\"Severity Name\":\"Severe\",\"Category ID\":\"8\",\"Category Name\":\"Trojan\",\"FWLink\":\"https://go.microsoft.com/fwlink/?linkid=37020\\u0026name=Trojan:Win32/Wacatac.C!ml\\u0026threatid=2147749372\\u0026enterprise=1\",\"Status Code\":\"1\",\"Status Description\":\"\",\"State\":\"1\",\"Source ID\":\"3\",\"Source Name\":\"Real-Time Protection\",\"Process Name\":\"C:\\\\DetonatorAgent\\\\DetonatorAgent.exe\",\"Detection User\":\"AzureAD\\\\DobinRutishauser\",\"Unused3\":\"\",\"Path\":\"file:_C:\\\\Users\\\\Public\\\\Downloads\\\\uVBj_app.exe\",\"Origin ID\":\"1\",\"Origin Name\":\"Local machine\",\"Execution ID\":\"1\",\"Execution Name\":\"Suspended\",\"Type ID\":\"8\",\"Type Name\":\"FastPath\",\"Pre Execution Status\":\"0\",\"Action ID\":\"9\",\"Action Name\":\"Not Applicable\",\"Unused4\":\"\",\"Error Code\":\"0x00000000\",\"Error Description\":\"The operation completed successfully. \",\"Unused5\":\"\",\"Post Clean Status\":\"0\",\"Additional Actions ID\":\"0\",\"Additional Actions String\":\"No additional actions required\",\"Remediation User\":\"\",\"Unused6\":\"\",\"Security intelligence Version\":\"AV: 1.469.52.0, AS: 1.469.52.0, NIS: 1.469.52.0\",\"Engine Version\":\"AM: 1.1.26110.12, NIS: 1.1.26110.12\"}",
+        "created_at": "2026-12-31T11:50:10.944324"
+      }
+    ],
+    "alert_count": 1,
+    "detected": true,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "file_detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "3_apc_queue/attempt-01",
+    "command": "3_apc_queue/attempt-01/command.json",
+    "oracle_stdout": "3_apc_queue/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "3_apc_queue/attempt-01/oracle_stderr.txt",
+    "oracle_result": "3_apc_queue/attempt-01/oracle_result.json",
+    "submission": "3_apc_queue/attempt-01/submission.json",
+    "process_output_raw": "3_apc_queue/attempt-01/process_output_raw.txt",
+    "process_stdout": "3_apc_queue/attempt-01/process_stdout.txt",
+    "process_stderr": "3_apc_queue/attempt-01/process_stderr.txt",
+    "alerts": "3_apc_queue/attempt-01/alerts.json",
+    "alerts_dir": "3_apc_queue/attempt-01/alerts",
+    "server_logs": "3_apc_queue/attempt-01/server_logs.txt",
+    "agent_logs": "3_apc_queue/attempt-01/agent_logs.txt",
+    "rededr_events": "3_apc_queue/attempt-01/rededr_events.txt",
+    "rededr_logs": "3_apc_queue/attempt-01/rededr_logs.txt",
+    "binary_copy": "3_apc_queue/app.exe"
+  }
+}

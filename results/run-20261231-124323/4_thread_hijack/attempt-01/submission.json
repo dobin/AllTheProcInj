@@ -1,0 +1,69 @@
+{
+  "id": 63,
+  "file_id": 74,
+  "profile_id": 2,
+  "project": "procinj",
+  "comment": "procinj MDE test 4_thread_hijack attempt 1",
+  "runtime": 30,
+  "drop_path": "",
+  "execution_mode": "exec",
+  "user": "admin",
+  "status": "finished",
+  "agent_phase": "no_execution",
+  "absorber_status": "finished",
+  "server_logs": "[2026-12-31T11:53:20.736742] DB: Submission created\n[2026-12-31T11:53:23.489146] Connected to agent at http://192.168.88.15:8080\n[2026-12-31T11:53:25.516905] Executing file g9V7_app.exe on DetonatorAgent at 192.168.88.15\n[2026-12-31T11:53:25.519086] Executing with for 30s and path C:\\Users\\Public\\Downloads\\\n[2026-12-31T11:53:27.420232] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:27.420210 UTC, remaining: pending completion\n[2026-12-31T11:53:30.501181] Agent processing and cleanup completed\n[2026-12-31T11:53:37.785486] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 173s\n[2026-12-31T11:53:47.893421] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 163s\n[2026-12-31T11:53:58.005520] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 153s\n[2026-12-31T11:54:08.117481] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 143s\n[2026-12-31T11:54:18.229348] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 133s\n[2026-12-31T11:54:28.335058] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 123s\n[2026-12-31T11:54:38.418265] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 113s\n[2026-12-31T11:54:48.530535] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 102s\n[2026-12-31T11:54:58.638566] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 92s\n[2026-12-31T11:55:08.748633] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 82s\n[2026-12-31T11:55:18.859830] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 72s\n[2026-12-31T11:55:28.946223] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 62s\n[2026-12-31T11:55:39.074022] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 52s\n[2026-12-31T11:55:49.187899] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 42s\n[2026-12-31T11:55:59.272529] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 32s\n[2026-12-31T11:56:09.356165] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 22s\n[2026-12-31T11:56:19.424258] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 12s\n[2026-12-31T11:56:29.492753] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 2s\n[2026-12-31T11:56:39.570743] MDE poll 63: 2026-12-31T11:53:20.737094-11:53:30.501166 UTC, remaining: 0s\n",
+  "agent_logs": "[2026-12-31 11:53:25.241 UTC] information: Exec: Execute request received for file: g9V7_app.exe\n[2026-12-31 11:53:25.241 UTC] information: Exec: Using execution type: exec\n[2026-12-31 11:53:25.242 UTC] information: Defender Plugin: Started Windows Defender EDR log collection at 2026-12-31T11:53:25.242\n[2026-12-31 11:53:25.243 UTC] information: Exec: Writing file: C:\\Users\\Public\\Downloads\\g9V7_app.exe\n[2026-12-31 11:53:25.243 UTC] information: Writing malware to: C:\\Users\\Public\\Downloads\\g9V7_app.exe, xorkey: 165\n[2026-12-31 11:53:25.244 UTC] information: Successfully wrote malware to: C:\\Users\\Public\\Downloads\\g9V7_app.exe\n[2026-12-31 11:53:25.245 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:25.245142000Z\n[2026-12-31 11:53:25.253 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:53:25.253 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:53:25.496 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:25.496551000Z\n[2026-12-31 11:53:25.505 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:53:25.506 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:53:25.762 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:25.762352000Z\n[2026-12-31 11:53:25.770 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:53:25.771 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:53:26.027 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:26.027877000Z\n[2026-12-31 11:53:26.042 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:53:26.044 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:53:26.316 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:26.316385000Z\n[2026-12-31 11:53:26.325 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:53:26.326 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:53:26.575 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:26.575062000Z\n[2026-12-31 11:53:26.582 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:53:26.583 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:53:26.842 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:26.842897000Z\n[2026-12-31 11:53:26.850 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:53:26.851 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:53:27.109 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:27.108882000Z\n[2026-12-31 11:53:27.117 UTC] information: Defender Plugin: Found 2 Windows Defender events\n[2026-12-31 11:53:27.117 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:53:27.118 UTC] information: Exec: File detected before launch: C:\\Users\\Public\\Downloads\\g9V7_app.exe, evidence: defender_file_alert\n[2026-12-31 11:53:27.131 UTC] information: Exec: Kill request received\n[2026-12-31 11:53:30.134 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:30.134562000Z\n[2026-12-31 11:53:30.142 UTC] information: Defender Plugin: Found 2 Windows Defender events\n[2026-12-31 11:53:30.143 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:53:30.164 UTC] information: Defender Plugin: Stopping Windows Defender EDR log collection at 2026-12-31T11:53:30.164\n[2026-12-31 11:53:30.164 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:53:25.000000000Z to 2026-12-31T11:53:30.164352000Z\n[2026-12-31 11:53:30.176 UTC] information: Defender Plugin: Found 2 Windows Defender events\n[2026-12-31 11:53:30.177 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:53:30.201 UTC] information: LogsController: Retrieving agent logs",
+  "process_output": "{\"pid\":0}",
+  "rededr_events": null,
+  "rededr_logs": null,
+  "edr_verdict": "file_detected",
+  "file": {
+    "filename": "g9V7_app.exe",
+    "source_url": "",
+    "comment": "procinj 4_thread_hijack (632d9997e6b6) payload-args=default",
+    "exec_arguments": "",
+    "user": "admin",
+    "created_at": "2026-12-31T11:53:20.734284",
+    "id": 74,
+    "file_hash": "77aa52a77877024ebfc64a998c06623841d518e013509d898f3f11fdad8d3bc2"
+  },
+  "profile": {
+    "name": "mde",
+    "connector": "Live",
+    "vm_ip": "192.168.88.15",
+    "port": 8080,
+    "rededr_port": null,
+    "default_drop_path": "",
+    "comment": "MDE",
+    "data": {
+      "edr_mde": {
+        "client_id": "e20432d1-6de3-4316-ae68-e45c89e47248",
+        "device_id": "26e94d7d31835ae93feefa077b51255ddc1ec98f",
+        "hostname": "desktop-ckaucfi",
+        "polling_time_minutes": 3,
+        "tenant_id": "8545957c-e5e0-4cb6-9015-889779522ac6"
+      }
+    },
+    "id": 2,
+    "enabled": true,
+    "created_at": "2026-12-25T12:53:15.455555"
+  },
+  "alerts": [
+    {
+      "id": 50,
+      "alert_id": "{EC766687-893D-4F07-B945-B28C8C83FC19}",
+      "source": "Defender Local",
+      "title": "Program:Win32/Contebrew.A!ml",
+      "severity": "High",
+      "category": "Settings Modifier",
+      "detection_source": "Real-Time Protection",
+      "detected_at": "2026-12-31T12:53:26.137000",
+      "additional_data": null,
+      "raw": "{\"Product Name\":\"Microsoft Defender Antivirus\",\"Product Version\":\"4.18.26110.10\",\"Detection ID\":\"{EC766687-893D-4F07-B945-B28C8C83FC19}\",\"Detection Time\":\"2026-12-31T11:53:26.137Z\",\"Unused\":\"\",\"Unused2\":\"\",\"Threat ID\":\"251873\",\"Threat Name\":\"Program:Win32/Contebrew.A!ml\",\"Severity ID\":\"4\",\"Severity Name\":\"High\",\"Category ID\":\"23\",\"Category Name\":\"Settings Modifier\",\"FWLink\":\"https://go.microsoft.com/fwlink/?linkid=37020\\u0026name=Program:Win32/Contebrew.A!ml\\u0026threatid=251873\\u0026enterprise=1\",\"Status Code\":\"1\",\"Status Description\":\"\",\"State\":\"1\",\"Source ID\":\"3\",\"Source Name\":\"Real-Time Protection\",\"Process Name\":\"C:\\\\DetonatorAgent\\\\DetonatorAgent.exe\",\"Detection User\":\"AzureAD\\\\DobinRutishauser\",\"Unused3\":\"\",\"Path\":\"file:_C:\\\\Users\\\\Public\\\\Downloads\\\\g9V7_app.exe\",\"Origin ID\":\"1\",\"Origin Name\":\"Local machine\",\"Execution ID\":\"1\",\"Execution Name\":\"Suspended\",\"Type ID\":\"8\",\"Type Name\":\"FastPath\",\"Pre Execution Status\":\"0\",\"Action ID\":\"9\",\"Action Name\":\"Not Applicable\",\"Unused4\":\"\",\"Error Code\":\"0x00000000\",\"Error Description\":\"The operation completed successfully. \",\"Unused5\":\"\",\"Post Clean Status\":\"0\",\"Additional Actions ID\":\"0\",\"Additional Actions String\":\"No additional actions required\",\"Remediation User\":\"\",\"Unused6\":\"\",\"Security intelligence Version\":\"AV: 1.469.52.0, AS: 1.469.52.0, NIS: 1.469.52.0\",\"Engine Version\":\"AM: 1.1.26110.12, NIS: 1.1.26110.12\"}",
+      "created_at": "2026-12-31T11:53:30.436805"
+    }
+  ],
+  "created_at": "2026-12-31T11:53:20.737094",
+  "updated_at": "2026-12-31T11:56:39.643870",
+  "completed_at": "2026-12-31T11:53:30.501166"
+}

@@ -1,0 +1,11 @@
+Detonator Command Line Client
+-  To be used with Detonator API
+-  Not DetonatorUI, or DetonatorAgent directly
+File ID: 72, Submission ID: 61
+Polling for alerts until submission is complete...
+
+[ALERT] [Severe] Trojan:Win32/Wacatac.C!ml (Source: Defender Local)
+Absorber still running. Ctrl-c if you wanna cancel early.
+Absorber finished, all detections finished.
+
+Submission Result: file_detected

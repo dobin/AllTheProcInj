@@ -1,0 +1,2 @@
+[-] target pid 5612 does not have combase.dll loaded
+[-] precondition missing: target must load combase.dll and exercise its COM proxy/indirect-call path

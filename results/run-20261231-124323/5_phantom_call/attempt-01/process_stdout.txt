@@ -1,0 +1,31 @@
+[*] Technique 5: Phantom Call / RtlRemoteCall (crafted remote x64 stack + SetThreadContext -> NtContinue / RtlRemoteCall)
+[*] required precondition: target has an accessible, non-suspended, non-terminated hijackable thread; requires THREAD_GET_CONTEXT | THREAD_SET_CONTEXT | THREAD_SUSPEND_RESUME and matching ntdll build for remote NtContinue
+[*] mode: phantom (attacker-crafted remote x64 call frame with 16-byte aligned call boundary, 32-byte shadow space, stack args, safe return)
+[+] payload: print_message (397 bytes)
+[+] spawned victim pid=5684 tid=1336 mode=threads
+[*] lab victim precondition: --victim-mode threads creates an extra idle worker thread named procinj-hijack-worker (test harness only, not a generic real target)
+[+] target pid: 5684 (spawned victim)
+[+] OpenProcess: success (no PROCESS_CREATE_THREAD)
+[+] remote ntdll!NtContinue: target ntdll=0x00007ff914dc0000 local=0x00007ff914dc0000 offset=0xa4540 -> 0x00007ff914e64540
+[+] target thread: tid=8600 desc="procinj-hijack-worker" (spawned victim worker thread)
+[+] VirtualAllocEx shellcode: 0x0000025736940000 (397 bytes, RW)
+[+] WriteProcessMemory shellcode: 397/397 bytes
+[+] VirtualProtectEx shellcode: RW -> RX
+[+] VirtualAllocEx crafted stack: 0x0000025736950000 (65536 bytes, RW)
+[+] VirtualAllocEx context: 0x0000025736970000 (saved CONTEXT), marker=0x00000257369704d0
+[+] phantom callsite stub: 0x0000025736960000 (24 bytes) -> call payload 0x0000025736940000
+[+] phantom restore stub: 0x0000025736960100 (46 bytes, RW -> RX) -> NtContinue(0x00007ff914e64540)
+[+] crafted x64 call frame: call_rsp=0x000002573695ff00 (16-byte aligned), callee entry RSP=0x000002573695fef8 (RSP%16==8)
+[+] frame: shadow=[0x000002573695ff00,0x000002573695ff20) zeroed; stack args [0x000002573695ff20]=5 [0x000002573695ff28]=6; reg args RCX=1 RDX=2 R8=3 R9=4
+[+] SuspendThread: tid=8600 previous suspend count=0
+[+] GetThreadContext: CONTEXT_ALL captured
+[+] original context: RIP=0x00007ff914e64374 RSP=0x0000007af3bffa48 EFLAGS=0x246
+[+] wrote original CONTEXT to 0x0000025736970000 (1232 bytes) for NtContinue restore
+[+] SetThreadContext phantom call: RIP 0x00007ff914e64374 -> 0x0000025736960000 (callsite), RSP 0x0000007af3bffa48 -> 0x000002573695ff00 (call boundary), RCX=1 RDX=2 R8=3 R9=4
+[+] ResumeThread: tid=8600 previous suspend count=1
+MutaGen-ICE
+[+] restore path ran: completion marker 0x50484e35 written; NtContinue restoring original context
+[+] target process still running; original context restored
+[+] print_message executed (output appears on inherited stdout)
+[+] cleanup: remote allocations freed
+[*] cleanup: terminating spawned victim pid=5684

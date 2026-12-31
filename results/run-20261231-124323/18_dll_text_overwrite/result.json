@@ -1,0 +1,128 @@
+{
+  "technique": {
+    "id": 18,
+    "name": "18_dll_text_overwrite",
+    "short_name": "dll_text_overwrite",
+    "path": "/home/dobin/repos/procinj/techniques/18_dll_text_overwrite",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/18_dll_text_overwrite/app.exe",
+    "exe_sha256": "9b48247d9e96922d22d72ce4fc49e8cfed8f0cef62e372c6c533c9ed74a67720",
+    "exe_size": 77824,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T12:48:11+00:00",
+    "finished_at": "2026-12-31T12:52:09+00:00",
+    "duration_s": 238.035,
+    "submission_id": 77,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": false,
+    "verdict": "not_detected",
+    "status": "ok",
+    "detection_stage": null,
+    "execution_started": true,
+    "alert_count": 0,
+    "mde_cloud_alert_count": 0,
+    "defender_local_alert_count": 0,
+    "alerts": []
+  },
+  "execution_evidence": {
+    "technique_verified": true,
+    "expected_patterns": [
+      "\\[\\+\\] payload thread completed and target is alive",
+      "\\[\\+\\] target process still running and stable"
+    ],
+    "matched_patterns": [
+      "\\[\\+\\] payload thread completed and target is alive",
+      "\\[\\+\\] target process still running and stable"
+    ],
+    "failure_lines": [],
+    "warning_lines": [],
+    "stdout_length": 1312,
+    "stderr_length": 0,
+    "process_output_present": true,
+    "process_output_parse_mode": "json",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [
+      {
+        "pid": 4700,
+        "stdout_length": 1312,
+        "stderr_length": 0
+      }
+    ],
+    "agent_stdout_length": 1312,
+    "agent_stderr_length": 0,
+    "submission_status": "finished",
+    "agent_phase": "finished",
+    "absorber_status": "finished",
+    "edr_verdict": "not_detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/18_dll_text_overwrite/app.exe",
+    "dropPath": "",
+    "droppedFileName": "buWa_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 77,
+    "status": "ok",
+    "pid": null,
+    "detectionStage": null,
+    "executionStarted": true,
+    "detectionEvidence": null,
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [],
+    "alert_count": 0,
+    "detected": false,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "not_detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "18_dll_text_overwrite/attempt-01",
+    "command": "18_dll_text_overwrite/attempt-01/command.json",
+    "oracle_stdout": "18_dll_text_overwrite/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "18_dll_text_overwrite/attempt-01/oracle_stderr.txt",
+    "oracle_result": "18_dll_text_overwrite/attempt-01/oracle_result.json",
+    "submission": "18_dll_text_overwrite/attempt-01/submission.json",
+    "process_output_raw": "18_dll_text_overwrite/attempt-01/process_output_raw.txt",
+    "process_stdout": "18_dll_text_overwrite/attempt-01/process_stdout.txt",
+    "process_stderr": "18_dll_text_overwrite/attempt-01/process_stderr.txt",
+    "alerts": "18_dll_text_overwrite/attempt-01/alerts.json",
+    "alerts_dir": "18_dll_text_overwrite/attempt-01/alerts",
+    "server_logs": "18_dll_text_overwrite/attempt-01/server_logs.txt",
+    "agent_logs": "18_dll_text_overwrite/attempt-01/agent_logs.txt",
+    "rededr_events": "18_dll_text_overwrite/attempt-01/rededr_events.txt",
+    "rededr_logs": "18_dll_text_overwrite/attempt-01/rededr_logs.txt",
+    "binary_copy": "18_dll_text_overwrite/app.exe"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "attempt_dir": "18_dll_text_overwrite/attempt-01",
+      "submission_id": 77,
+      "status": "ok",
+      "verdict": "not_detected",
+      "detected": false,
+      "technique_verified": true,
+      "error": null
+    }
+  ]
+}

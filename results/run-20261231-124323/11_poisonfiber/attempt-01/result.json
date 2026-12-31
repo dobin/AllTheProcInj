@@ -1,0 +1,182 @@
+{
+  "technique": {
+    "id": 11,
+    "name": "11_poisonfiber",
+    "short_name": "poisonfiber",
+    "path": "/home/dobin/repos/procinj/techniques/11_poisonfiber",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/11_poisonfiber/app.exe",
+    "exe_sha256": "3aa44bc90dfaad13f971c81daab39a9b2accd2ed67057f0e9ad47760ffb1495f",
+    "exe_size": 87552,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T12:20:31+00:00",
+    "finished_at": "2026-12-31T12:24:32+00:00",
+    "duration_s": 240.142,
+    "submission_id": 70,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": true,
+    "verdict": "detected",
+    "status": "virus",
+    "detection_stage": "execution",
+    "execution_started": true,
+    "alert_count": 3,
+    "mde_cloud_alert_count": 2,
+    "defender_local_alert_count": 1,
+    "alerts": [
+      {
+        "source": "Defender Local",
+        "title": "Trojan:Win32/Bearfoos.B!ml",
+        "severity": "Severe",
+        "category": "Trojan",
+        "detection_source": "Real-Time Protection",
+        "detected_at": "2026-12-31T13:21:00.156000",
+        "alert_id": "{97BEE334-2D15-489D-98AD-6F040610F6FF}"
+      },
+      {
+        "source": "MDE Cloud Plugin",
+        "title": "'Bearfoos' malware was blocked and was active",
+        "severity": "low",
+        "category": "Malware",
+        "detection_source": "antivirus",
+        "detected_at": "2026-12-31T12:20:46.728587",
+        "alert_id": "da44e96e0a-4b54-4a97-bca6-0abeffc88769_1"
+      },
+      {
+        "source": "MDE Cloud Plugin",
+        "title": "An active 'Bearfoos' malware was blocked",
+        "severity": "low",
+        "category": "Malware",
+        "detection_source": "antivirus",
+        "detected_at": "2026-12-31T12:20:46.728587",
+        "alert_id": "da6f7939ef-8255-43b3-8b34-2d5b1b8113da_1"
+      }
+    ]
+  },
+  "execution_evidence": {
+    "technique_verified": true,
+    "expected_patterns": [
+      "\\[\\+\\] verified payload execution; print_message output should appear"
+    ],
+    "matched_patterns": [
+      "\\[\\+\\] verified payload execution; print_message output should appear"
+    ],
+    "failure_lines": [],
+    "warning_lines": [],
+    "stdout_length": 2240,
+    "stderr_length": 0,
+    "process_output_present": true,
+    "process_output_parse_mode": "json",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [
+      {
+        "pid": 1592,
+        "stdout_length": 2240,
+        "stderr_length": 0
+      }
+    ],
+    "agent_stdout_length": 2240,
+    "agent_stderr_length": 0,
+    "submission_status": "finished",
+    "agent_phase": "finished",
+    "absorber_status": "finished",
+    "edr_verdict": "detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/11_poisonfiber/app.exe",
+    "dropPath": "",
+    "droppedFileName": "DxkU_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 70,
+    "status": "virus",
+    "pid": null,
+    "detectionStage": "execution",
+    "executionStarted": true,
+    "detectionEvidence": "edr_verdict",
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [
+      {
+        "id": 53,
+        "alert_id": "{97BEE334-2D15-489D-98AD-6F040610F6FF}",
+        "source": "Defender Local",
+        "title": "Trojan:Win32/Bearfoos.B!ml",
+        "severity": "Severe",
+        "category": "Trojan",
+        "detection_source": "Real-Time Protection",
+        "detected_at": "2026-12-31T13:21:00.156000",
+        "additional_data": null,
+        "raw": "{\"Product Name\":\"Microsoft Defender Antivirus\",\"Product Version\":\"4.18.26110.10\",\"Detection ID\":\"{97BEE334-2D15-489D-98AD-6F040610F6FF}\",\"Detection Time\":\"2026-12-31T12:21:00.156Z\",\"Unused\":\"\",\"Unused2\":\"\",\"Threat ID\":\"2147731849\",\"Threat Name\":\"Trojan:Win32/Bearfoos.B!ml\",\"Severity ID\":\"5\",\"Severity Name\":\"Severe\",\"Category ID\":\"8\",\"Category Name\":\"Trojan\",\"FWLink\":\"https://go.microsoft.com/fwlink/?linkid=37020\\u0026name=Trojan:Win32/Bearfoos.B!ml\\u0026threatid=2147731849\\u0026enterprise=1\",\"Status Code\":\"1\",\"Status Description\":\"\",\"State\":\"1\",\"Source ID\":\"3\",\"Source Name\":\"Real-Time Protection\",\"Process Name\":\"C:\\\\Windows\\\\System32\\\\svchost.exe\",\"Detection User\":\"NT AUTHORITY\\\\LOCAL SERVICE\",\"Unused3\":\"\",\"Path\":\"file:_C:\\\\Users\\\\Public\\\\Downloads\\\\DxkU_app.exe\",\"Origin ID\":\"1\",\"Origin Name\":\"Local machine\",\"Execution ID\":\"1\",\"Execution Name\":\"Suspended\",\"Type ID\":\"0\",\"Type Name\":\"Concrete\",\"Pre Execution Status\":\"0\",\"Action ID\":\"9\",\"Action Name\":\"Not Applicable\",\"Unused4\":\"\",\"Error Code\":\"0x00000000\",\"Error Description\":\"The operation completed successfully. \",\"Unused5\":\"\",\"Post Clean Status\":\"0\",\"Additional Actions ID\":\"0\",\"Additional Actions String\":\"No additional actions required\",\"Remediation User\":\"\",\"Unused6\":\"\",\"Security intelligence Version\":\"AV: 1.469.53.0, AS: 1.469.53.0, NIS: 1.469.53.0\",\"Engine Version\":\"AM: 1.1.26110.12, NIS: 1.1.26110.12\"}",
+        "created_at": "2026-12-31T12:21:02.142323"
+      },
+      {
+        "id": 54,
+        "alert_id": "da44e96e0a-4b54-4a97-bca6-0abeffc88769_1",
+        "source": "MDE Cloud Plugin",
+        "title": "'Bearfoos' malware was blocked and was active",
+        "severity": "low",
+        "category": "Malware",
+        "detection_source": "antivirus",
+        "detected_at": "2026-12-31T12:20:46.728587",
+        "additional_data": {},
+        "raw": "{\"id\": \"da44e96e0a-4b54-4a97-bca6-0abeffc88769_1\", \"providerAlertId\": \"44e96e0a-4b54-4a97-bca6-0abeffc88769_1\", \"incidentId\": \"134\", \"status\": \"new\", \"severity\": \"low\", \"classification\": null, \"determination\": null, \"serviceSource\": \"microsoftDefenderForEndpoint\", \"detectionSource\": \"antivirus\", \"productName\": \"Microsoft Defender for Endpoint\", \"detectorId\": \"d60f5b90-ecd8-4d77-8186-a801597ec762\", \"tenantId\": \"8545957c-e5e0-4cb6-9015-889779522ac6\", \"title\": \"'Bearfoos' malware was blocked and was active\", \"description\": \"Malware and unwanted software are undesirable applications that perform annoying, disruptive, or harmful actions on affected machines. Some of these undesirable applications can replicate and spread from one machine to another. Others are able to receive commands from remote attackers and perform activities associated with cyber attacks.\\n\\nThis detection might indicate that the malware was stopped from delivering its payload. However, it is prudent to check the machine for signs of infection.\", \"recommendedActions\": \"Collect artifacts and determine scope\\n\\u2022\\tReview the machine timeline for suspicious activities that may have occurred before and after the time of the alert, and record additional related artifacts (files, IPs/URLs) \\n\\u2022\\tLook for the presence of relevant artifacts on other systems. Identify commonalities and differences between potentially compromised systems.\\n\\u2022\\tSubmit relevant files for deep analysis and review resulting detailed behavioral information.\\n\\u2022\\tSubmit undetected files to the MMPC malware portal\\n\\nInitiate containment & mitigation \\n\\u2022\\tContact the user to verify intent and initiate local remediation actions as needed.\\n\\u2022\\tUpdate AV signatures and run a full scan. The scan might reveal and remove previously-undetected malware components.\\n\\u2022\\tEnsure that the machine has the latest security updates. In particular, ensure that you have installed the latest software, web browser, and Operating System versions.\\n\\u2022\\tIf credential theft is suspected, reset all relevant users passwords.\\n\\u2022\\tBlock communication with relevant URLs or IPs at the organization\\u2019s perimeter.\", \"category\": \"Malware\", \"categories\": [\"Malware\"], \"assignedTo\": null, \"alertWebUrl\": \"https://security.microsoft.com/alerts/da44e96e0a-4b54-4a97-bca6-0abeffc88769_1?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"incidentWebUrl\": \"https://security.microsoft.com/incident2/134/overview?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"actorDisplayName\": null, \"threatDisplayName\": \"Trojan:Win32/Bearfoos.B!ml\", \"threatFamilyName\": \"Bearfoos\", \"mitreTechniques\": [], \"createdDateTime\": \"2026-12-31T12:22:11.9766667Z\", \"lastUpdateDateTime\": \"2026-12-31T12:22:14.5966667Z\", \"resolvedDateTime\": null, \"firstActivityDateTime\": \"2026-12-31T12:20:46.7285871Z\", \"lastActivityDateTime\": \"2026-12-31T12:21:15.5361333Z\", \"systemTags\": [\"Critical asset\"], \"alertPolicyId\": null, \"investigationState\": \"unsupportedAlertType\", \"comments\": [], \"customDetails\": {}, \"evidence\": [{\"@odata.type\": \"#microsoft.graph.security.deviceEvidence\", \"createdDateTime\": \"2026-12-31T12:22:12.12Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [\"PrimaryDevice\"], \"tags\": [], \"firstSeenDateTime\": \"2026-12-22T16:51:22.7590731Z\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"azureAdDeviceId\": \"707130f4-bb17-44d5-b73c-ed4284130eec\", \"deviceDnsName\": \"desktop-ckaucfi\", \"hostName\": \"DESKTOP-CKAUCFI\", \"ntDomain\": null, \"dnsDomain\": null, \"osPlatform\": \"Windows11\", \"osBuild\": 22000, \"version\": \"21H2\", \"healthStatus\": \"active\", \"riskScore\": \"none\", \"rbacGroupId\": 230559, \"rbacGroupName\": \"devgrp1\", \"onboardingStatus\": \"onboarded\", \"defenderAvStatus\": \"unknown\", \"lastIpAddress\": \"192.168.88.15\", \"lastExternalIpAddress\": \"212.51.147.113\", \"ipInterfaces\": [], \"vmMetadata\": null, \"loggedOnUsers\": [], \"resourceAccessEvents\": []}, {\"@odata.type\": \"#microsoft.graph.security.fileEvidence\", \"createdDateTime\": \"2026-12-31T12:22:12.12Z\", \"verdict\": \"malicious\", \"remediationStatus\": \"blocked\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"detectionStatus\": \"blocked\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"fileDetails\": {\"sha1\": \"ce8ae7edfcad68c6db3e79fb08988b5e2ee2c0ae\", \"sha256\": \"3aa44bc90dfaad13f971c81daab39a9b2accd2ed67057f0e9ad47760ffb1495f\", \"md5\": \"d9f304fa2b329e1a7d75d3b0962ac78c\", \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}}, {\"@odata.type\": \"#microsoft.graph.security.userEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.5433333Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [\"Critical asset\"], \"stream\": null, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.5433333Z\", \"verdict\": \"malicious\", \"remediationStatus\": \"blocked\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 1592, \"parentProcessId\": 5156, \"processCommandLine\": \"\\\"DxkU_app.exe\\\"\", \"processCreationDateTime\": \"2026-12-31T12:20:46.7190603Z\", \"parentProcessCreationDateTime\": \"2026-12-29T18:49:28.5457566Z\", \"detectionStatus\": \"blocked\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"ce8ae7edfcad68c6db3e79fb08988b5e2ee2c0ae\", \"sha256\": \"3aa44bc90dfaad13f971c81daab39a9b2accd2ed67057f0e9ad47760ffb1495f\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DetonatorAgent.exe\", \"filePath\": \"C:\\\\DetonatorAgent\", \"fileSize\": 151552, \"filePublisher\": \"DetonatorAgent\", \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.5433333Z\", \"verdict\": \"malicious\", \"remediationStatus\": \"blocked\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 5700, \"parentProcessId\": 1592, \"processCommandLine\": \"\\\"DxkU_app.exe\\\" --victim --victim-wait 20000 --victim-mode fiber\", \"processCreationDateTime\": \"2026-12-31T12:20:46.7835158Z\", \"parentProcessCreationDateTime\": \"2026-12-31T12:20:46.7190603Z\", \"detectionStatus\": \"blocked\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"ce8ae7edfcad68c6db3e79fb08988b5e2ee2c0ae\", \"sha256\": \"3aa44bc90dfaad13f971c81daab39a9b2accd2ed67057f0e9ad47760ffb1495f\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}], \"additionalData\": {}}",
+        "created_at": "2026-12-31T12:22:18.279057"
+      },
+      {
+        "id": 55,
+        "alert_id": "da6f7939ef-8255-43b3-8b34-2d5b1b8113da_1",
+        "source": "MDE Cloud Plugin",
+        "title": "An active 'Bearfoos' malware was blocked",
+        "severity": "low",
+        "category": "Malware",
+        "detection_source": "antivirus",
+        "detected_at": "2026-12-31T12:20:46.728587",
+        "additional_data": {},
+        "raw": "{\"id\": \"da6f7939ef-8255-43b3-8b34-2d5b1b8113da_1\", \"providerAlertId\": \"6f7939ef-8255-43b3-8b34-2d5b1b8113da_1\", \"incidentId\": \"134\", \"status\": \"new\", \"severity\": \"low\", \"classification\": null, \"determination\": null, \"serviceSource\": \"microsoftDefenderForEndpoint\", \"detectionSource\": \"antivirus\", \"productName\": \"Microsoft Defender for Endpoint\", \"detectorId\": \"ea8363c3-f787-447a-a0a6-e9120fe24fbb\", \"tenantId\": \"8545957c-e5e0-4cb6-9015-889779522ac6\", \"title\": \"An active 'Bearfoos' malware was blocked\", \"description\": \"Malware and unwanted software are undesirable applications that perform annoying, disruptive, or harmful actions on affected machines. Some of these undesirable applications can replicate and spread from one machine to another. Others are able to receive commands from remote attackers and perform activities associated with cyber attacks.\\n\\nA malware is considered active if it is found running on the machine or it already has persistence mechanisms in place. Active malware detections are assigned higher severity ratings.\\n\\nBecause this malware was active, take precautionary measures and check for residual signs of infection.\", \"recommendedActions\": \"A. Validate the alert and scope the suspected breach.\\n1. Find related machines, network addresses, and files in the incident graph.\\n2. Check for other suspicious activities in the machine timeline.\\n3. Locate unfamiliar processes in the process tree. Check files for prevalence, their locations, and digital signatures.\\n4. Submit relevant files for deep analysis and review file behaviors. \\n5. Identify unusual system activity with system owners. \\n\\nB. If you have validated the alert, contain and mitigate the breach.\\n1. Record relevant artifacts, including those you need in mitigation rules.\\n2. Stop suspicious processes. Block prevalent malware files across the network.\\n3. Isolate affected machines.\\n4. Identify potentially compromised accounts. If necessary, reset passwords and decommission accounts.\\n5. Block relevant emails, websites, and IP addresses. Remove attack emails from mailboxes.\\n6. Update antimalware signatures and run full scans. \\n7. Deploy the latest security updates for Windows, web browsers, and other applications.\\n\\nC. Contact your incident response team, or contact Microsoft support for investigation and remediation services.\", \"category\": \"Malware\", \"categories\": [\"Malware\"], \"assignedTo\": null, \"alertWebUrl\": \"https://security.microsoft.com/alerts/da6f7939ef-8255-43b3-8b34-2d5b1b8113da_1?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"incidentWebUrl\": \"https://security.microsoft.com/incident2/134/overview?tid=8545957c-e5e0-4cb6-9015-889779522ac6\", \"actorDisplayName\": null, \"threatDisplayName\": \"Trojan:Win32/Bearfoos.B!ml\", \"threatFamilyName\": \"Bearfoos\", \"mitreTechniques\": [], \"createdDateTime\": \"2026-12-31T12:22:14.4266667Z\", \"lastUpdateDateTime\": \"2026-12-31T12:22:14.86Z\", \"resolvedDateTime\": null, \"firstActivityDateTime\": \"2026-12-31T12:20:46.7285871Z\", \"lastActivityDateTime\": \"2026-12-31T12:21:15.5361333Z\", \"systemTags\": [\"Critical asset\"], \"alertPolicyId\": null, \"investigationState\": \"unsupportedAlertType\", \"comments\": [], \"customDetails\": {}, \"evidence\": [{\"@odata.type\": \"#microsoft.graph.security.deviceEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.4366667Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [\"PrimaryDevice\"], \"tags\": [], \"firstSeenDateTime\": \"2026-12-22T16:51:22.7590731Z\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"azureAdDeviceId\": \"707130f4-bb17-44d5-b73c-ed4284130eec\", \"deviceDnsName\": \"desktop-ckaucfi\", \"hostName\": \"DESKTOP-CKAUCFI\", \"ntDomain\": null, \"dnsDomain\": null, \"osPlatform\": \"Windows11\", \"osBuild\": 22000, \"version\": \"21H2\", \"healthStatus\": \"active\", \"riskScore\": \"none\", \"rbacGroupId\": 230559, \"rbacGroupName\": \"devgrp1\", \"onboardingStatus\": \"onboarded\", \"defenderAvStatus\": \"unknown\", \"lastIpAddress\": \"192.168.88.15\", \"lastExternalIpAddress\": \"212.51.147.113\", \"ipInterfaces\": [], \"vmMetadata\": null, \"loggedOnUsers\": [], \"resourceAccessEvents\": []}, {\"@odata.type\": \"#microsoft.graph.security.userEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.4366667Z\", \"verdict\": \"suspicious\", \"remediationStatus\": \"active\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [\"Critical asset\"], \"stream\": null, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.fileEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.4366667Z\", \"verdict\": \"malicious\", \"remediationStatus\": \"blocked\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"detectionStatus\": \"blocked\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"fileDetails\": {\"sha1\": \"ce8ae7edfcad68c6db3e79fb08988b5e2ee2c0ae\", \"sha256\": \"3aa44bc90dfaad13f971c81daab39a9b2accd2ed67057f0e9ad47760ffb1495f\", \"md5\": \"d9f304fa2b329e1a7d75d3b0962ac78c\", \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.4366667Z\", \"verdict\": \"malicious\", \"remediationStatus\": \"blocked\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 1592, \"parentProcessId\": 5156, \"processCommandLine\": \"\\\"DxkU_app.exe\\\"\", \"processCreationDateTime\": \"2026-12-31T12:20:46.7190603Z\", \"parentProcessCreationDateTime\": \"2026-12-29T18:49:28.5457566Z\", \"detectionStatus\": \"blocked\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"ce8ae7edfcad68c6db3e79fb08988b5e2ee2c0ae\", \"sha256\": \"3aa44bc90dfaad13f971c81daab39a9b2accd2ed67057f0e9ad47760ffb1495f\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DetonatorAgent.exe\", \"filePath\": \"C:\\\\DetonatorAgent\", \"fileSize\": 151552, \"filePublisher\": \"DetonatorAgent\", \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}, {\"@odata.type\": \"#microsoft.graph.security.processEvidence\", \"createdDateTime\": \"2026-12-31T12:22:14.4366667Z\", \"verdict\": \"malicious\", \"remediationStatus\": \"blocked\", \"remediationStatusDetails\": null, \"roles\": [], \"detailedRoles\": [], \"tags\": [], \"processId\": 5700, \"parentProcessId\": 1592, \"processCommandLine\": \"\\\"DxkU_app.exe\\\" --victim --victim-wait 20000 --victim-mode fiber\", \"processCreationDateTime\": \"2026-12-31T12:20:46.7835158Z\", \"parentProcessCreationDateTime\": \"2026-12-31T12:20:46.7190603Z\", \"detectionStatus\": \"blocked\", \"mdeDeviceId\": \"d4363ed82573ee1df9d029bcf702aa52f5cfbdd6\", \"imageFile\": {\"sha1\": \"ce8ae7edfcad68c6db3e79fb08988b5e2ee2c0ae\", \"sha256\": \"3aa44bc90dfaad13f971c81daab39a9b2accd2ed67057f0e9ad47760ffb1495f\", \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"parentProcessImageFile\": {\"sha1\": null, \"sha256\": null, \"md5\": null, \"sha256Ac\": null, \"fileName\": \"DxkU_app.exe\", \"filePath\": \"C:\\\\Users\\\\Public\\\\Downloads\", \"fileSize\": 87552, \"filePublisher\": null, \"signer\": null, \"issuer\": null}, \"userAccount\": {\"accountName\": \"DobinRutishauser\", \"domainName\": \"AzureAD\", \"userSid\": \"S-1-12-1-358681884-1131509470-503702192-338251172\", \"azureAdUserId\": \"15610d1c-76de-4371-b0e2-051ea44d2914\", \"tenantId\": null, \"userPrincipalName\": \"DobinRutishauser@rutdeval.onmicrosoft.com\", \"displayName\": \"Dobin Rutishauser\", \"activeDirectoryObjectGuid\": null, \"resourceAccessEvents\": []}}], \"additionalData\": {}}",
+        "created_at": "2026-12-31T12:22:18.279059"
+      }
+    ],
+    "alert_count": 3,
+    "detected": true,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "11_poisonfiber/attempt-01",
+    "command": "11_poisonfiber/attempt-01/command.json",
+    "oracle_stdout": "11_poisonfiber/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "11_poisonfiber/attempt-01/oracle_stderr.txt",
+    "oracle_result": "11_poisonfiber/attempt-01/oracle_result.json",
+    "submission": "11_poisonfiber/attempt-01/submission.json",
+    "process_output_raw": "11_poisonfiber/attempt-01/process_output_raw.txt",
+    "process_stdout": "11_poisonfiber/attempt-01/process_stdout.txt",
+    "process_stderr": "11_poisonfiber/attempt-01/process_stderr.txt",
+    "alerts": "11_poisonfiber/attempt-01/alerts.json",
+    "alerts_dir": "11_poisonfiber/attempt-01/alerts",
+    "server_logs": "11_poisonfiber/attempt-01/server_logs.txt",
+    "agent_logs": "11_poisonfiber/attempt-01/agent_logs.txt",
+    "rededr_events": "11_poisonfiber/attempt-01/rededr_events.txt",
+    "rededr_logs": "11_poisonfiber/attempt-01/rededr_logs.txt",
+    "binary_copy": "11_poisonfiber/app.exe"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "batch_id": "run-20261231-124323",
+  "started_at": "2026-12-31T11:43:23+00:00",
+  "finished_at": "2026-12-31T12:56:07+00:00",
+  "techniques_requested": [
+    "1_classic",
+    "2_section_mapping",
+    "3_apc_queue",
+    "4_thread_hijack",
+    "5_phantom_call",
+    "6_waiting_thread_hijack",
+    "7_lotp",
+    "8_threadless",
+    "9_thread_name_calling",
+    "10_poolparty",
+    "11_poisonfiber",
+    "12_extra_window_bytes",
+    "13_kernel_callback_table",
+    "14_data_pointers",
+    "15_module_stomping",
+    "16_module_shifting",
+    "17_module_overloading",
+    "18_dll_text_overwrite",
+    "19_mockingjay"
+  ],
+  "exec_arguments": "",
+  "config": {
+    "env_file": "/home/dobin/repos/Mutagen-ICE/.env",
+    "python": "/usr/bin/python3",
+    "detonate_cmd": "/home/dobin/repos/detonatecmd.py",
+    "url": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "project": "procinj",
+    "runtime": 30,
+    "timeout": 1200,
+    "attempts": 2,
+    "retry_delay": 15,
+    "submission_poll_timeout": 300,
+    "drop_path": "",
+    "wait_absorber": true,
+    "build": false,
+    "git_commit": "632d9997e6b628490e30403f11e1f53de6f740dd",
+    "adminpassword_set": false,
+    "profilepassword_set": false
+  },
+  "git": {
+    "commit": "632d9997e6b628490e30403f11e1f53de6f740dd",
+    "branch": "master",
+    "dirty": true
+  },
+  "preflight": {
+    "profile": {
+      "name": "mde",
+      "connector": "Live",
+      "comment": "MDE",
+      "default_drop_path": "",
+      "edr_mde_configured": true
+    },
+    "available_profiles": [
+      "defender",
+      "mde"
+    ],
+    "health": {
+      "status": "healthy",
+      "service": "detonator-api",
+      "auth_enabled": false
+    }
+  },
+  "completed_techniques": [
+    "1_classic",
+    "2_section_mapping",
+    "3_apc_queue",
+    "4_thread_hijack",
+    "5_phantom_call",
+    "6_waiting_thread_hijack",
+    "7_lotp",
+    "8_threadless",
+    "9_thread_name_calling",
+    "10_poolparty",
+    "11_poisonfiber",
+    "12_extra_window_bytes",
+    "13_kernel_callback_table",
+    "14_data_pointers",
+    "15_module_stomping",
+    "16_module_shifting",
+    "17_module_overloading",
+    "18_dll_text_overwrite",
+    "19_mockingjay"
+  ],
+  "interrupted": false
+}

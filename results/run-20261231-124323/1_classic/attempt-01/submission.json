@@ -1,0 +1,69 @@
+{
+  "id": 60,
+  "file_id": 71,
+  "profile_id": 2,
+  "project": "procinj",
+  "comment": "procinj MDE test 1_classic attempt 1",
+  "runtime": 30,
+  "drop_path": "",
+  "execution_mode": "exec",
+  "user": "admin",
+  "status": "finished",
+  "agent_phase": "no_execution",
+  "absorber_status": "finished",
+  "server_logs": "[2026-12-31T11:43:23.993207] DB: Submission created\n[2026-12-31T11:43:26.324579] Connected to agent at http://192.168.88.15:8080\n[2026-12-31T11:43:28.357220] Executing file RIDS_app.exe on DetonatorAgent at 192.168.88.15\n[2026-12-31T11:43:28.359891] Executing with for 30s and path C:\\Users\\Public\\Downloads\\\n[2026-12-31T11:43:29.660497] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:29.660482 UTC, remaining: pending completion\n[2026-12-31T11:43:32.726013] Agent processing and cleanup completed\n[2026-12-31T11:43:40.027295] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 173s\n[2026-12-31T11:43:50.147205] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 163s\n[2026-12-31T11:44:00.249611] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 153s\n[2026-12-31T11:44:10.373601] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 143s\n[2026-12-31T11:44:20.459079] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 133s\n[2026-12-31T11:44:30.570206] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 123s\n[2026-12-31T11:44:40.668093] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 113s\n[2026-12-31T11:44:50.762696] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 102s\n[2026-12-31T11:45:00.873351] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 92s\n[2026-12-31T11:45:10.984338] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 82s\n[2026-12-31T11:45:21.099087] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 72s\n[2026-12-31T11:45:31.194451] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 62s\n[2026-12-31T11:45:41.280395] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 52s\n[2026-12-31T11:45:51.372251] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 42s\n[2026-12-31T11:46:01.497506] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 32s\n[2026-12-31T11:46:11.613231] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 22s\n[2026-12-31T11:46:21.745627] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 11s\n[2026-12-31T11:46:31.856666] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 1s\n[2026-12-31T11:46:41.967260] MDE poll 60: 2026-12-31T11:43:23.993462-11:43:32.726000 UTC, remaining: 0s\n",
+  "agent_logs": "[2026-12-31 11:43:28.088 UTC] information: Exec: Execute request received for file: RIDS_app.exe\n[2026-12-31 11:43:28.089 UTC] information: Exec: Using execution type: exec\n[2026-12-31 11:43:28.089 UTC] information: Defender Plugin: Started Windows Defender EDR log collection at 2026-12-31T11:43:28.089\n[2026-12-31 11:43:28.089 UTC] information: Exec: Writing file: C:\\Users\\Public\\Downloads\\RIDS_app.exe\n[2026-12-31 11:43:28.091 UTC] information: Writing malware to: C:\\Users\\Public\\Downloads\\RIDS_app.exe, xorkey: 211\n[2026-12-31 11:43:28.092 UTC] information: Successfully wrote malware to: C:\\Users\\Public\\Downloads\\RIDS_app.exe\n[2026-12-31 11:43:28.093 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.093122000Z\n[2026-12-31 11:43:28.100 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:43:28.101 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:43:28.356 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.356855000Z\n[2026-12-31 11:43:28.364 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:43:28.365 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:43:28.607 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.607775000Z\n[2026-12-31 11:43:28.616 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:43:28.617 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:43:28.858 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.858506000Z\n[2026-12-31 11:43:28.866 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:43:28.867 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:43:29.109 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:29.109169000Z\n[2026-12-31 11:43:29.116 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:43:29.117 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:43:29.359 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:29.359602000Z\n[2026-12-31 11:43:29.367 UTC] information: Defender Plugin: Found 1 Windows Defender events\n[2026-12-31 11:43:29.368 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:43:29.368 UTC] information: Exec: File detected before launch: C:\\Users\\Public\\Downloads\\RIDS_app.exe, evidence: defender_file_alert\n[2026-12-31 11:43:29.381 UTC] information: Exec: Kill request received\n[2026-12-31 11:43:32.384 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:32.384023000Z\n[2026-12-31 11:43:32.392 UTC] information: Defender Plugin: Found 1 Windows Defender events\n[2026-12-31 11:43:32.393 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:43:32.409 UTC] information: Defender Plugin: Stopping Windows Defender EDR log collection at 2026-12-31T11:43:32.409\n[2026-12-31 11:43:32.409 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:32.409418000Z\n[2026-12-31 11:43:32.417 UTC] information: Defender Plugin: Found 1 Windows Defender events\n[2026-12-31 11:43:32.417 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:43:32.433 UTC] information: LogsController: Retrieving agent logs",
+  "process_output": "{\"pid\":0}",
+  "rededr_events": null,
+  "rededr_logs": null,
+  "edr_verdict": "file_detected",
+  "file": {
+    "filename": "RIDS_app.exe",
+    "source_url": "",
+    "comment": "procinj 1_classic (632d9997e6b6) payload-args=default",
+    "exec_arguments": "",
+    "user": "admin",
+    "created_at": "2026-12-31T11:43:23.990258",
+    "id": 71,
+    "file_hash": "70b78015c47cced60c1918142075b5d1028e77844f4d1e8a89c2f743bad0fcc1"
+  },
+  "profile": {
+    "name": "mde",
+    "connector": "Live",
+    "vm_ip": "192.168.88.15",
+    "port": 8080,
+    "rededr_port": null,
+    "default_drop_path": "",
+    "comment": "MDE",
+    "data": {
+      "edr_mde": {
+        "client_id": "e20432d1-6de3-4316-ae68-e45c89e47248",
+        "device_id": "26e94d7d31835ae93feefa077b51255ddc1ec98f",
+        "hostname": "desktop-ckaucfi",
+        "polling_time_minutes": 3,
+        "tenant_id": "8545957c-e5e0-4cb6-9015-889779522ac6"
+      }
+    },
+    "id": 2,
+    "enabled": true,
+    "created_at": "2026-12-25T12:53:15.455555"
+  },
+  "alerts": [
+    {
+      "id": 47,
+      "alert_id": "{31E21EEE-9F92-46C5-8CA1-1527079FEB1C}",
+      "source": "Defender Local",
+      "title": "Trojan:Win32/Bearfoos.B!ml",
+      "severity": "Severe",
+      "category": "Trojan",
+      "detection_source": "Real-Time Protection",
+      "detected_at": "2026-12-31T12:43:28.153000",
+      "additional_data": null,
+      "raw": "{\"Product Name\":\"Microsoft Defender Antivirus\",\"Product Version\":\"4.18.26110.10\",\"Detection ID\":\"{31E21EEE-9F92-46C5-8CA1-1527079FEB1C}\",\"Detection Time\":\"2026-12-31T11:43:28.153Z\",\"Unused\":\"\",\"Unused2\":\"\",\"Threat ID\":\"2147731849\",\"Threat Name\":\"Trojan:Win32/Bearfoos.B!ml\",\"Severity ID\":\"5\",\"Severity Name\":\"Severe\",\"Category ID\":\"8\",\"Category Name\":\"Trojan\",\"FWLink\":\"https://go.microsoft.com/fwlink/?linkid=37020\\u0026name=Trojan:Win32/Bearfoos.B!ml\\u0026threatid=2147731849\\u0026enterprise=1\",\"Status Code\":\"1\",\"Status Description\":\"\",\"State\":\"1\",\"Source ID\":\"3\",\"Source Name\":\"Real-Time Protection\",\"Process Name\":\"C:\\\\DetonatorAgent\\\\DetonatorAgent.exe\",\"Detection User\":\"AzureAD\\\\DobinRutishauser\",\"Unused3\":\"\",\"Path\":\"file:_C:\\\\Users\\\\Public\\\\Downloads\\\\RIDS_app.exe\",\"Origin ID\":\"1\",\"Origin Name\":\"Local machine\",\"Execution ID\":\"1\",\"Execution Name\":\"Suspended\",\"Type ID\":\"8\",\"Type Name\":\"FastPath\",\"Pre Execution Status\":\"0\",\"Action ID\":\"9\",\"Action Name\":\"Not Applicable\",\"Unused4\":\"\",\"Error Code\":\"0x00000000\",\"Error Description\":\"The operation completed successfully. \",\"Unused5\":\"\",\"Post Clean Status\":\"0\",\"Additional Actions ID\":\"0\",\"Additional Actions String\":\"No additional actions required\",\"Remediation User\":\"\",\"Unused6\":\"\",\"Security intelligence Version\":\"AV: 1.469.52.0, AS: 1.469.52.0, NIS: 1.469.52.0\",\"Engine Version\":\"AM: 1.1.26110.12, NIS: 1.1.26110.12\"}",
+      "created_at": "2026-12-31T11:43:32.678320"
+    }
+  ],
+  "created_at": "2026-12-31T11:43:23.993462",
+  "updated_at": "2026-12-31T11:46:42.057839",
+  "completed_at": "2026-12-31T11:43:32.726000"
+}

@@ -1,0 +1,2 @@
+[-] victim LoadLibraryW(msys-2.0.dll) failed (error 126)
+[-] spawned victim did not signal DLL/trigger ready within 5000 ms

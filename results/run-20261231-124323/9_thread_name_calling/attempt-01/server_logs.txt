@@ -1,0 +1,35 @@
+[2026-12-31T12:12:33.863372] DB: Submission created
+[2026-12-31T12:12:36.810410] Connected to agent at http://192.168.88.15:8080
+[2026-12-31T12:12:38.841187] Executing file jrpb_app.exe on DetonatorAgent at 192.168.88.15
+[2026-12-31T12:12:38.842642] Executing with for 30s and path C:\Users\Public\Downloads\
+[2026-12-31T12:12:49.157108] MDE poll 68: 2026-12-31T12:12:33.863631-12:12:49.157094 UTC, remaining: pending completion
+[2026-12-31T12:12:59.355284] MDE poll 68: 2026-12-31T12:12:33.863631-12:12:59.355269 UTC, remaining: pending completion
+[2026-12-31T12:13:09.428046] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:09.428030 UTC, remaining: pending completion
+[2026-12-31T12:13:19.290496] Observation window ended; stopping process and collecting final EDR data
+[2026-12-31T12:13:19.499472] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:19.499458 UTC, remaining: pending completion
+[2026-12-31T12:13:29.404254] Agent processing and cleanup completed
+[2026-12-31T12:13:29.566062] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 180s
+[2026-12-31T12:13:39.631208] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 170s
+[2026-12-31T12:13:49.699302] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 160s
+[2026-12-31T12:13:59.775012] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 150s
+[2026-12-31T12:14:09.856466] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 140s
+[2026-12-31T12:14:19.924794] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 130s
+[2026-12-31T12:14:30.035997] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 120s
+[2026-12-31T12:14:40.106076] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 110s
+[2026-12-31T12:14:50.181237] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 100s
+[2026-12-31T12:15:00.263057] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 90s
+[2026-12-31T12:15:10.332300] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 80s
+[2026-12-31T12:15:10.418519] MDE alert first observed (automatic poll): submission_id=68, alert_id=daf3b7bb44-7ff8-41dd-b4d1-655a0de4f0a5_1, firstActivityDateTime=2026-12-31T12:12:50.8951195Z, createdDateTime=2026-12-31T12:15:05.9Z, observed_at=2026-12-31T12:15:10.412779+00:00, activity_to_creation=135.005s, creation_to_observation=4.513s, activity_to_observation=139.518s
+[2026-12-31T12:15:10.420675] MDE alert first observed (automatic poll): submission_id=68, alert_id=dadfb337b7-5e79-40c7-ba73-83e7c5efa33b_1, firstActivityDateTime=2026-12-31T12:12:38.5603715Z, createdDateTime=2026-12-31T12:15:08.41Z, observed_at=2026-12-31T12:15:10.412779+00:00, activity_to_creation=149.850s, creation_to_observation=2.003s, activity_to_observation=151.852s
+[2026-12-31T12:15:10.423521] MDE poll for submission 68: gathered 2 new alert(s): A process was injected with potentially malicious code, A process was injected with potentially malicious code
+[2026-12-31T12:15:20.426299] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 69s
+[2026-12-31T12:15:30.515261] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 59s
+[2026-12-31T12:15:40.600877] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 49s
+[2026-12-31T12:15:50.683248] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 39s
+[2026-12-31T12:16:00.776442] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 29s
+[2026-12-31T12:16:10.901307] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 19s
+[2026-12-31T12:16:21.027855] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 9s
+[2026-12-31T12:16:31.230323] MDE poll 68: 2026-12-31T12:12:33.863631-12:13:29.404238 UTC, remaining: 0s
+[2026-12-31T12:16:32.298605] Closed alert 51 in MDE
+[2026-12-31T12:16:32.797786] Closed alert 52 in MDE
+[2026-12-31T12:16:33.384929] Closed incident 133 in MDE

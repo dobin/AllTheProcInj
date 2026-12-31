@@ -1,0 +1,34 @@
+[2026-12-31 11:43:28.088 UTC] information: Exec: Execute request received for file: RIDS_app.exe
+[2026-12-31 11:43:28.089 UTC] information: Exec: Using execution type: exec
+[2026-12-31 11:43:28.089 UTC] information: Defender Plugin: Started Windows Defender EDR log collection at 2026-12-31T11:43:28.089
+[2026-12-31 11:43:28.089 UTC] information: Exec: Writing file: C:\Users\Public\Downloads\RIDS_app.exe
+[2026-12-31 11:43:28.091 UTC] information: Writing malware to: C:\Users\Public\Downloads\RIDS_app.exe, xorkey: 211
+[2026-12-31 11:43:28.092 UTC] information: Successfully wrote malware to: C:\Users\Public\Downloads\RIDS_app.exe
+[2026-12-31 11:43:28.093 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.093122000Z
+[2026-12-31 11:43:28.100 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:43:28.101 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:43:28.356 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.356855000Z
+[2026-12-31 11:43:28.364 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:43:28.365 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:43:28.607 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.607775000Z
+[2026-12-31 11:43:28.616 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:43:28.617 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:43:28.858 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:28.858506000Z
+[2026-12-31 11:43:28.866 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:43:28.867 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:43:29.109 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:29.109169000Z
+[2026-12-31 11:43:29.116 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:43:29.117 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:43:29.359 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:29.359602000Z
+[2026-12-31 11:43:29.367 UTC] information: Defender Plugin: Found 1 Windows Defender events
+[2026-12-31 11:43:29.368 UTC] information: Defender Plugin: Identified 1 relevant alerts
+[2026-12-31 11:43:29.368 UTC] information: Exec: File detected before launch: C:\Users\Public\Downloads\RIDS_app.exe, evidence: defender_file_alert
+[2026-12-31 11:43:29.381 UTC] information: Exec: Kill request received
+[2026-12-31 11:43:32.384 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:32.384023000Z
+[2026-12-31 11:43:32.392 UTC] information: Defender Plugin: Found 1 Windows Defender events
+[2026-12-31 11:43:32.393 UTC] information: Defender Plugin: Identified 1 relevant alerts
+[2026-12-31 11:43:32.409 UTC] information: Defender Plugin: Stopping Windows Defender EDR log collection at 2026-12-31T11:43:32.409
+[2026-12-31 11:43:32.409 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:43:28.000000000Z to 2026-12-31T11:43:32.409418000Z
+[2026-12-31 11:43:32.417 UTC] information: Defender Plugin: Found 1 Windows Defender events
+[2026-12-31 11:43:32.417 UTC] information: Defender Plugin: Identified 1 relevant alerts
+[2026-12-31 11:43:32.433 UTC] information: LogsController: Retrieving agent logs

@@ -1,0 +1,37 @@
+[2026-12-31 11:46:47.468 UTC] information: Exec: Execute request received for file: WArp_app.exe
+[2026-12-31 11:46:47.468 UTC] information: Exec: Using execution type: exec
+[2026-12-31 11:46:47.468 UTC] information: Defender Plugin: Started Windows Defender EDR log collection at 2026-12-31T11:46:47.468
+[2026-12-31 11:46:47.469 UTC] information: Exec: Writing file: C:\Users\Public\Downloads\WArp_app.exe
+[2026-12-31 11:46:47.469 UTC] information: Writing malware to: C:\Users\Public\Downloads\WArp_app.exe, xorkey: 64
+[2026-12-31 11:46:47.470 UTC] information: Successfully wrote malware to: C:\Users\Public\Downloads\WArp_app.exe
+[2026-12-31 11:46:47.471 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:47.471133000Z
+[2026-12-31 11:46:47.487 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:46:47.488 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:46:47.733 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:47.733698000Z
+[2026-12-31 11:46:47.741 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:46:47.742 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:46:47.999 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:47.999242000Z
+[2026-12-31 11:46:48.007 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:46:48.007 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:46:48.268 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:48.267702000Z
+[2026-12-31 11:46:48.275 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:46:48.278 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:46:48.521 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:48.521446000Z
+[2026-12-31 11:46:48.531 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:46:48.532 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:46:48.782 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:48.782567000Z
+[2026-12-31 11:46:48.792 UTC] information: Defender Plugin: Found 0 Windows Defender events
+[2026-12-31 11:46:48.793 UTC] information: Defender Plugin: Identified 0 relevant alerts
+[2026-12-31 11:46:49.033 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:49.033606000Z
+[2026-12-31 11:46:49.042 UTC] information: Defender Plugin: Found 2 Windows Defender events
+[2026-12-31 11:46:49.043 UTC] information: Defender Plugin: Identified 1 relevant alerts
+[2026-12-31 11:46:49.044 UTC] information: Exec: File detected before launch: C:\Users\Public\Downloads\WArp_app.exe, evidence: defender_file_alert
+[2026-12-31 11:46:49.058 UTC] information: Exec: Kill request received
+[2026-12-31 11:46:52.061 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:52.061089000Z
+[2026-12-31 11:46:52.069 UTC] information: Defender Plugin: Found 2 Windows Defender events
+[2026-12-31 11:46:52.070 UTC] information: Defender Plugin: Identified 1 relevant alerts
+[2026-12-31 11:46:52.089 UTC] information: Defender Plugin: Stopping Windows Defender EDR log collection at 2026-12-31T11:46:52.089
+[2026-12-31 11:46:52.089 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:46:47.000000000Z to 2026-12-31T11:46:52.089115000Z
+[2026-12-31 11:46:52.097 UTC] information: Defender Plugin: Found 2 Windows Defender events
+[2026-12-31 11:46:52.098 UTC] information: Defender Plugin: Identified 1 relevant alerts
+[2026-12-31 11:46:52.116 UTC] information: LogsController: Retrieving agent logs

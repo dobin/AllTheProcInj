@@ -1,0 +1,9 @@
+Detonator Command Line Client
+-  To be used with Detonator API
+-  Not DetonatorUI, or DetonatorAgent directly
+File ID: 88, Submission ID: 77
+Polling for alerts until submission is complete...
+Absorber still running. Ctrl-c if you wanna cancel early.
+Absorber finished, all detections finished.
+
+Submission Result: not_detected

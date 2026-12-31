@@ -1,0 +1,128 @@
+{
+  "technique": {
+    "id": 17,
+    "name": "17_module_overloading",
+    "short_name": "module_overloading",
+    "path": "/home/dobin/repos/procinj/techniques/17_module_overloading",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/17_module_overloading/app.exe",
+    "exe_sha256": "df3cf47cb625d8bc44edc8f09ed23bc50ed31ccb489682a2fc501b4ada0197ac",
+    "exe_size": 76800,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T12:44:20+00:00",
+    "finished_at": "2026-12-31T12:48:11+00:00",
+    "duration_s": 231.008,
+    "submission_id": 76,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": false,
+    "verdict": "not_detected",
+    "status": "ok",
+    "detection_stage": null,
+    "execution_started": true,
+    "alert_count": 0,
+    "mde_cloud_alert_count": 0,
+    "defender_local_alert_count": 0,
+    "alerts": []
+  },
+  "execution_evidence": {
+    "technique_verified": true,
+    "expected_patterns": [
+      "\\[\\+\\] payload thread completed and target is alive",
+      "\\[\\+\\] target process still running and stable"
+    ],
+    "matched_patterns": [
+      "\\[\\+\\] payload thread completed and target is alive",
+      "\\[\\+\\] target process still running and stable"
+    ],
+    "failure_lines": [],
+    "warning_lines": [],
+    "stdout_length": 1802,
+    "stderr_length": 0,
+    "process_output_present": true,
+    "process_output_parse_mode": "json",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [
+      {
+        "pid": 7256,
+        "stdout_length": 1802,
+        "stderr_length": 0
+      }
+    ],
+    "agent_stdout_length": 1802,
+    "agent_stderr_length": 0,
+    "submission_status": "finished",
+    "agent_phase": "finished",
+    "absorber_status": "finished",
+    "edr_verdict": "not_detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/17_module_overloading/app.exe",
+    "dropPath": "",
+    "droppedFileName": "1yVa_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 76,
+    "status": "ok",
+    "pid": null,
+    "detectionStage": null,
+    "executionStarted": true,
+    "detectionEvidence": null,
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [],
+    "alert_count": 0,
+    "detected": false,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "not_detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "17_module_overloading/attempt-01",
+    "command": "17_module_overloading/attempt-01/command.json",
+    "oracle_stdout": "17_module_overloading/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "17_module_overloading/attempt-01/oracle_stderr.txt",
+    "oracle_result": "17_module_overloading/attempt-01/oracle_result.json",
+    "submission": "17_module_overloading/attempt-01/submission.json",
+    "process_output_raw": "17_module_overloading/attempt-01/process_output_raw.txt",
+    "process_stdout": "17_module_overloading/attempt-01/process_stdout.txt",
+    "process_stderr": "17_module_overloading/attempt-01/process_stderr.txt",
+    "alerts": "17_module_overloading/attempt-01/alerts.json",
+    "alerts_dir": "17_module_overloading/attempt-01/alerts",
+    "server_logs": "17_module_overloading/attempt-01/server_logs.txt",
+    "agent_logs": "17_module_overloading/attempt-01/agent_logs.txt",
+    "rededr_events": "17_module_overloading/attempt-01/rededr_events.txt",
+    "rededr_logs": "17_module_overloading/attempt-01/rededr_logs.txt",
+    "binary_copy": "17_module_overloading/app.exe"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "attempt_dir": "17_module_overloading/attempt-01",
+      "submission_id": 76,
+      "status": "ok",
+      "verdict": "not_detected",
+      "detected": false,
+      "technique_verified": true,
+      "error": null
+    }
+  ]
+}

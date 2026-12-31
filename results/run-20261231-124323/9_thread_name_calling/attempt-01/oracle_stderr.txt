@@ -1,0 +1,11 @@
+Detonator Command Line Client
+-  To be used with Detonator API
+-  Not DetonatorUI, or DetonatorAgent directly
+File ID: 79, Submission ID: 68
+Polling for alerts until submission is complete...
+Absorber still running. Ctrl-c if you wanna cancel early.
+
+[ALERT] [medium] A process was injected with potentially malicious code (Source: MDE Cloud Plugin)
+Absorber finished, all detections finished.
+
+Submission Result: detected

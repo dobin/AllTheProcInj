@@ -1,0 +1,15 @@
+Detonator Command Line Client
+-  To be used with Detonator API
+-  Not DetonatorUI, or DetonatorAgent directly
+File ID: 81, Submission ID: 70
+Polling for alerts until submission is complete...
+
+[ALERT] [Severe] Trojan:Win32/Bearfoos.B!ml (Source: Defender Local)
+Absorber still running. Ctrl-c if you wanna cancel early.
+
+[ALERT] [low] 'Bearfoos' malware was blocked and was active (Source: MDE Cloud Plugin)
+
+[ALERT] [low] An active 'Bearfoos' malware was blocked (Source: MDE Cloud Plugin)
+Absorber finished, all detections finished.
+
+Submission Result: detected

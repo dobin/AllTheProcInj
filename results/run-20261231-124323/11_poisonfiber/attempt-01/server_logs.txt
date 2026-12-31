@@ -1,0 +1,35 @@
+[2026-12-31T12:20:32.010565] DB: Submission created
+[2026-12-31T12:20:34.822326] Connected to agent at http://192.168.88.15:8080
+[2026-12-31T12:20:36.854970] Executing file DxkU_app.exe on DetonatorAgent at 192.168.88.15
+[2026-12-31T12:20:36.858444] Executing with for 30s and path C:\Users\Public\Downloads\
+[2026-12-31T12:20:47.072327] MDE poll 70: 2026-12-31T12:20:32.010847-12:20:47.072311 UTC, remaining: pending completion
+[2026-12-31T12:20:57.315671] MDE poll 70: 2026-12-31T12:20:32.010847-12:20:57.315654 UTC, remaining: pending completion
+[2026-12-31T12:21:07.406009] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:07.405993 UTC, remaining: pending completion
+[2026-12-31T12:21:17.244105] Observation window ended; stopping process and collecting final EDR data
+[2026-12-31T12:21:17.516361] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:17.516345 UTC, remaining: pending completion
+[2026-12-31T12:21:27.377693] Agent processing and cleanup completed
+[2026-12-31T12:21:27.647285] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 180s
+[2026-12-31T12:21:37.766443] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 170s
+[2026-12-31T12:21:47.885229] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 160s
+[2026-12-31T12:21:57.981137] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 150s
+[2026-12-31T12:22:08.072152] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 140s
+[2026-12-31T12:22:18.182627] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 130s
+[2026-12-31T12:22:18.282229] MDE alert first observed (automatic poll): submission_id=70, alert_id=da44e96e0a-4b54-4a97-bca6-0abeffc88769_1, firstActivityDateTime=2026-12-31T12:20:46.7285871Z, createdDateTime=2026-12-31T12:22:11.9766667Z, observed_at=2026-12-31T12:22:18.277649+00:00, activity_to_creation=85.248s, creation_to_observation=6.301s, activity_to_observation=91.549s
+[2026-12-31T12:22:18.284283] MDE alert first observed (automatic poll): submission_id=70, alert_id=da6f7939ef-8255-43b3-8b34-2d5b1b8113da_1, firstActivityDateTime=2026-12-31T12:20:46.7285871Z, createdDateTime=2026-12-31T12:22:14.4266667Z, observed_at=2026-12-31T12:22:18.277649+00:00, activity_to_creation=87.698s, creation_to_observation=3.851s, activity_to_observation=91.549s
+[2026-12-31T12:22:18.286365] MDE poll for submission 70: gathered 2 new alert(s): 'Bearfoos' malware was blocked and was active, An active 'Bearfoos' malware was blocked
+[2026-12-31T12:22:28.288640] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 120s
+[2026-12-31T12:22:38.409247] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 109s
+[2026-12-31T12:22:48.505159] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 99s
+[2026-12-31T12:22:58.651706] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 89s
+[2026-12-31T12:23:08.775103] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 79s
+[2026-12-31T12:23:18.911940] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 69s
+[2026-12-31T12:23:29.033369] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 59s
+[2026-12-31T12:23:39.150789] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 49s
+[2026-12-31T12:23:49.272473] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 39s
+[2026-12-31T12:23:59.374345] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 29s
+[2026-12-31T12:24:09.492892] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 18s
+[2026-12-31T12:24:19.592959] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 8s
+[2026-12-31T12:24:29.693886] MDE poll 70: 2026-12-31T12:20:32.010847-12:21:27.377677 UTC, remaining: 0s
+[2026-12-31T12:24:30.794256] Closed alert 54 in MDE
+[2026-12-31T12:24:31.299298] Closed alert 55 in MDE
+[2026-12-31T12:24:31.707909] Closed incident 134 in MDE

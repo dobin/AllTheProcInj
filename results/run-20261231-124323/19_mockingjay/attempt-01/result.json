@@ -1,0 +1,116 @@
+{
+  "technique": {
+    "id": 19,
+    "name": "19_mockingjay",
+    "short_name": "mockingjay",
+    "path": "/home/dobin/repos/procinj/techniques/19_mockingjay",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/19_mockingjay/app.exe",
+    "exe_sha256": "10d80b3ad34765ddd4ae3086a4d7eb684d6ab58325849ff36b75d96951b270a1",
+    "exe_size": 78336,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T12:52:09+00:00",
+    "finished_at": "2026-12-31T12:56:07+00:00",
+    "duration_s": 238.043,
+    "submission_id": 78,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": false,
+    "verdict": "not_detected",
+    "status": "ok",
+    "detection_stage": null,
+    "execution_started": true,
+    "alert_count": 0,
+    "mde_cloud_alert_count": 0,
+    "defender_local_alert_count": 0,
+    "alerts": []
+  },
+  "execution_evidence": {
+    "technique_verified": false,
+    "expected_patterns": [
+      "\\[\\+\\] completion marker incremented",
+      "\\[\\+\\] print_message payload completed"
+    ],
+    "matched_patterns": [],
+    "failure_lines": [
+      "[-] victim LoadLibraryW(msys-2.0.dll) failed (error 126)",
+      "[-] spawned victim did not signal DLL/trigger ready within 5000 ms"
+    ],
+    "warning_lines": [],
+    "stdout_length": 466,
+    "stderr_length": 126,
+    "process_output_present": true,
+    "process_output_parse_mode": "json",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [
+      {
+        "pid": 2804,
+        "stdout_length": 466,
+        "stderr_length": 126
+      }
+    ],
+    "agent_stdout_length": 466,
+    "agent_stderr_length": 126,
+    "submission_status": "finished",
+    "agent_phase": "finished",
+    "absorber_status": "finished",
+    "edr_verdict": "not_detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/19_mockingjay/app.exe",
+    "dropPath": "",
+    "droppedFileName": "Szzm_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 78,
+    "status": "ok",
+    "pid": null,
+    "detectionStage": null,
+    "executionStarted": true,
+    "detectionEvidence": null,
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [],
+    "alert_count": 0,
+    "detected": false,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "not_detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "19_mockingjay/attempt-01",
+    "command": "19_mockingjay/attempt-01/command.json",
+    "oracle_stdout": "19_mockingjay/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "19_mockingjay/attempt-01/oracle_stderr.txt",
+    "oracle_result": "19_mockingjay/attempt-01/oracle_result.json",
+    "submission": "19_mockingjay/attempt-01/submission.json",
+    "process_output_raw": "19_mockingjay/attempt-01/process_output_raw.txt",
+    "process_stdout": "19_mockingjay/attempt-01/process_stdout.txt",
+    "process_stderr": "19_mockingjay/attempt-01/process_stderr.txt",
+    "alerts": "19_mockingjay/attempt-01/alerts.json",
+    "alerts_dir": "19_mockingjay/attempt-01/alerts",
+    "server_logs": "19_mockingjay/attempt-01/server_logs.txt",
+    "agent_logs": "19_mockingjay/attempt-01/agent_logs.txt",
+    "rededr_events": "19_mockingjay/attempt-01/rededr_events.txt",
+    "rededr_logs": "19_mockingjay/attempt-01/rededr_logs.txt",
+    "binary_copy": "19_mockingjay/app.exe"
+  }
+}

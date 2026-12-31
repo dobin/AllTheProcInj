@@ -1,0 +1,69 @@
+{
+  "id": 62,
+  "file_id": 73,
+  "profile_id": 2,
+  "project": "procinj",
+  "comment": "procinj MDE test 3_apc_queue attempt 1",
+  "runtime": 30,
+  "drop_path": "",
+  "execution_mode": "exec",
+  "user": "admin",
+  "status": "finished",
+  "agent_phase": "no_execution",
+  "absorber_status": "finished",
+  "server_logs": "[2026-12-31T11:50:01.840661] DB: Submission created\n[2026-12-31T11:50:04.087782] Connected to agent at http://192.168.88.15:8080\n[2026-12-31T11:50:06.117938] Executing file uVBj_app.exe on DetonatorAgent at 192.168.88.15\n[2026-12-31T11:50:06.120008] Executing with for 30s and path C:\\Users\\Public\\Downloads\\\n[2026-12-31T11:50:07.920018] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:07.920003 UTC, remaining: pending completion\n[2026-12-31T11:50:11.007193] Agent processing and cleanup completed\n[2026-12-31T11:50:18.236118] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 173s\n[2026-12-31T11:50:28.348344] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 163s\n[2026-12-31T11:50:38.458962] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 153s\n[2026-12-31T11:50:48.547627] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 143s\n[2026-12-31T11:50:58.654786] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 133s\n[2026-12-31T11:51:08.761593] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 123s\n[2026-12-31T11:51:18.861759] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 113s\n[2026-12-31T11:51:28.949271] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 103s\n[2026-12-31T11:51:39.031777] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 92s\n[2026-12-31T11:51:49.141673] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 82s\n[2026-12-31T11:51:59.249044] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 72s\n[2026-12-31T11:52:09.374875] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 62s\n[2026-12-31T11:52:19.458947] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 52s\n[2026-12-31T11:52:29.570521] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 42s\n[2026-12-31T11:52:39.659656] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 32s\n[2026-12-31T11:52:49.803393] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 22s\n[2026-12-31T11:52:59.914999] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 12s\n[2026-12-31T11:53:10.010887] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 1s\n[2026-12-31T11:53:20.121182] MDE poll 62: 2026-12-31T11:50:01.840928-11:50:11.007181 UTC, remaining: 0s\n",
+  "agent_logs": "[2026-12-31 11:50:05.844 UTC] information: Exec: Execute request received for file: uVBj_app.exe\n[2026-12-31 11:50:05.845 UTC] information: Exec: Using execution type: exec\n[2026-12-31 11:50:05.845 UTC] information: Defender Plugin: Started Windows Defender EDR log collection at 2026-12-31T11:50:05.845\n[2026-12-31 11:50:05.846 UTC] information: Exec: Writing file: C:\\Users\\Public\\Downloads\\uVBj_app.exe\n[2026-12-31 11:50:05.846 UTC] information: Writing malware to: C:\\Users\\Public\\Downloads\\uVBj_app.exe, xorkey: 112\n[2026-12-31 11:50:05.848 UTC] information: Successfully wrote malware to: C:\\Users\\Public\\Downloads\\uVBj_app.exe\n[2026-12-31 11:50:05.849 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:05.849133000Z\n[2026-12-31 11:50:05.856 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:50:05.857 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:50:06.093 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:06.093006000Z\n[2026-12-31 11:50:06.102 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:50:06.103 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:50:06.343 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:06.343120000Z\n[2026-12-31 11:50:06.350 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:50:06.351 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:50:06.608 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:06.608478000Z\n[2026-12-31 11:50:06.616 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:50:06.617 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:50:06.859 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:06.859647000Z\n[2026-12-31 11:50:06.867 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:50:06.870 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:50:07.113 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:07.113513000Z\n[2026-12-31 11:50:07.121 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:50:07.121 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:50:07.364 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:07.364670000Z\n[2026-12-31 11:50:07.372 UTC] information: Defender Plugin: Found 0 Windows Defender events\n[2026-12-31 11:50:07.373 UTC] information: Defender Plugin: Identified 0 relevant alerts\n[2026-12-31 11:50:07.612 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:07.612071000Z\n[2026-12-31 11:50:07.620 UTC] information: Defender Plugin: Found 2 Windows Defender events\n[2026-12-31 11:50:07.621 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:50:07.621 UTC] information: Exec: File detected before launch: C:\\Users\\Public\\Downloads\\uVBj_app.exe, evidence: defender_file_alert\n[2026-12-31 11:50:07.637 UTC] information: Exec: Kill request received\n[2026-12-31 11:50:10.640 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:10.640800000Z\n[2026-12-31 11:50:10.652 UTC] information: Defender Plugin: Found 2 Windows Defender events\n[2026-12-31 11:50:10.653 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:50:10.678 UTC] information: Defender Plugin: Stopping Windows Defender EDR log collection at 2026-12-31T11:50:10.678\n[2026-12-31 11:50:10.678 UTC] information: Defender Plugin: Querying Windows Defender events from 2026-12-31T11:50:05.000000000Z to 2026-12-31T11:50:10.678401000Z\n[2026-12-31 11:50:10.688 UTC] information: Defender Plugin: Found 2 Windows Defender events\n[2026-12-31 11:50:10.689 UTC] information: Defender Plugin: Identified 1 relevant alerts\n[2026-12-31 11:50:10.710 UTC] information: LogsController: Retrieving agent logs",
+  "process_output": "{\"pid\":0}",
+  "rededr_events": null,
+  "rededr_logs": null,
+  "edr_verdict": "file_detected",
+  "file": {
+    "filename": "uVBj_app.exe",
+    "source_url": "",
+    "comment": "procinj 3_apc_queue (632d9997e6b6) payload-args=default",
+    "exec_arguments": "",
+    "user": "admin",
+    "created_at": "2026-12-31T11:50:01.838655",
+    "id": 73,
+    "file_hash": "faf370904827dfa1915087a9fc7784d2e136bfebfd53f0a7d90dce627172e80f"
+  },
+  "profile": {
+    "name": "mde",
+    "connector": "Live",
+    "vm_ip": "192.168.88.15",
+    "port": 8080,
+    "rededr_port": null,
+    "default_drop_path": "",
+    "comment": "MDE",
+    "data": {
+      "edr_mde": {
+        "client_id": "e20432d1-6de3-4316-ae68-e45c89e47248",
+        "device_id": "26e94d7d31835ae93feefa077b51255ddc1ec98f",
+        "hostname": "desktop-ckaucfi",
+        "polling_time_minutes": 3,
+        "tenant_id": "8545957c-e5e0-4cb6-9015-889779522ac6"
+      }
+    },
+    "id": 2,
+    "enabled": true,
+    "created_at": "2026-12-25T12:53:15.455555"
+  },
+  "alerts": [
+    {
+      "id": 49,
+      "alert_id": "{7E187076-6EBB-4C88-9A23-5C7832625B4B}",
+      "source": "Defender Local",
+      "title": "Trojan:Win32/Wacatac.C!ml",
+      "severity": "Severe",
+      "category": "Trojan",
+      "detection_source": "Real-Time Protection",
+      "detected_at": "2026-12-31T12:50:06.514000",
+      "additional_data": null,
+      "raw": "{\"Product Name\":\"Microsoft Defender Antivirus\",\"Product Version\":\"4.18.26110.10\",\"Detection ID\":\"{7E187076-6EBB-4C88-9A23-5C7832625B4B}\",\"Detection Time\":\"2026-12-31T11:50:06.514Z\",\"Unused\":\"\",\"Unused2\":\"\",\"Threat ID\":\"2147749372\",\"Threat Name\":\"Trojan:Win32/Wacatac.C!ml\",\"Severity ID\":\"5\",\"Severity Name\":\"Severe\",\"Category ID\":\"8\",\"Category Name\":\"Trojan\",\"FWLink\":\"https://go.microsoft.com/fwlink/?linkid=37020\\u0026name=Trojan:Win32/Wacatac.C!ml\\u0026threatid=2147749372\\u0026enterprise=1\",\"Status Code\":\"1\",\"Status Description\":\"\",\"State\":\"1\",\"Source ID\":\"3\",\"Source Name\":\"Real-Time Protection\",\"Process Name\":\"C:\\\\DetonatorAgent\\\\DetonatorAgent.exe\",\"Detection User\":\"AzureAD\\\\DobinRutishauser\",\"Unused3\":\"\",\"Path\":\"file:_C:\\\\Users\\\\Public\\\\Downloads\\\\uVBj_app.exe\",\"Origin ID\":\"1\",\"Origin Name\":\"Local machine\",\"Execution ID\":\"1\",\"Execution Name\":\"Suspended\",\"Type ID\":\"8\",\"Type Name\":\"FastPath\",\"Pre Execution Status\":\"0\",\"Action ID\":\"9\",\"Action Name\":\"Not Applicable\",\"Unused4\":\"\",\"Error Code\":\"0x00000000\",\"Error Description\":\"The operation completed successfully. \",\"Unused5\":\"\",\"Post Clean Status\":\"0\",\"Additional Actions ID\":\"0\",\"Additional Actions String\":\"No additional actions required\",\"Remediation User\":\"\",\"Unused6\":\"\",\"Security intelligence Version\":\"AV: 1.469.52.0, AS: 1.469.52.0, NIS: 1.469.52.0\",\"Engine Version\":\"AM: 1.1.26110.12, NIS: 1.1.26110.12\"}",
+      "created_at": "2026-12-31T11:50:10.944324"
+    }
+  ],
+  "created_at": "2026-12-31T11:50:01.840928",
+  "updated_at": "2026-12-31T11:53:20.211735",
+  "completed_at": "2026-12-31T11:50:11.007181"
+}

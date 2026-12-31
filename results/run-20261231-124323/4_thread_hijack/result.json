@@ -1,0 +1,142 @@
+{
+  "technique": {
+    "id": 4,
+    "name": "4_thread_hijack",
+    "short_name": "thread_hijack",
+    "path": "/home/dobin/repos/procinj/techniques/4_thread_hijack",
+    "exe": "/home/dobin/repos/procinj/results/run-20261231-124323/4_thread_hijack/app.exe",
+    "exe_sha256": "77aa52a77877024ebfc64a998c06623841d518e013509d898f3f11fdad8d3bc2",
+    "exe_size": 77824,
+    "exec_arguments": ""
+  },
+  "run": {
+    "attempt": 1,
+    "started_at": "2026-12-31T11:53:20+00:00",
+    "finished_at": "2026-12-31T11:56:40+00:00",
+    "duration_s": 199.912,
+    "submission_id": 63,
+    "returncode": 0,
+    "timed_out": false,
+    "profile": "mde",
+    "url": "http://192.168.88.12:8000",
+    "runtime": 30,
+    "drop_path": "",
+    "project": "procinj",
+    "wait_absorber": true
+  },
+  "detection": {
+    "detected": true,
+    "verdict": "file_detected",
+    "status": "virus",
+    "detection_stage": "write",
+    "execution_started": false,
+    "alert_count": 1,
+    "mde_cloud_alert_count": 0,
+    "defender_local_alert_count": 1,
+    "alerts": [
+      {
+        "source": "Defender Local",
+        "title": "Program:Win32/Contebrew.A!ml",
+        "severity": "High",
+        "category": "Settings Modifier",
+        "detection_source": "Real-Time Protection",
+        "detected_at": "2026-12-31T12:53:26.137000",
+        "alert_id": "{EC766687-893D-4F07-B945-B28C8C83FC19}"
+      }
+    ]
+  },
+  "execution_evidence": {
+    "technique_verified": false,
+    "expected_patterns": [
+      "\\[\\+\\] print_message executed \\(output appears on inherited stdout\\)"
+    ],
+    "matched_patterns": [],
+    "failure_lines": [],
+    "warning_lines": [],
+    "stdout_length": 0,
+    "stderr_length": 0,
+    "process_output_present": false,
+    "process_output_parse_mode": "json-no-output",
+    "process_output_meta": {
+      "pid": 0
+    },
+    "agent_process_completed": [],
+    "agent_stdout_length": null,
+    "agent_stderr_length": null,
+    "submission_status": "finished",
+    "agent_phase": "no_execution",
+    "absorber_status": "finished",
+    "edr_verdict": "file_detected"
+  },
+  "oracle": {
+    "file": "/home/dobin/repos/procinj/results/run-20261231-124323/4_thread_hijack/app.exe",
+    "dropPath": "",
+    "droppedFileName": "g9V7_app.exe",
+    "executionMode": "exec",
+    "runtime": 30,
+    "server": "http://192.168.88.12:8000",
+    "profile": "mde",
+    "submissionId": 63,
+    "status": "virus",
+    "pid": null,
+    "detectionStage": "write",
+    "executionStarted": false,
+    "detectionEvidence": "edr_verdict",
+    "nativeErrorCode": null,
+    "message": null,
+    "error": null,
+    "alerts": [
+      {
+        "id": 50,
+        "alert_id": "{EC766687-893D-4F07-B945-B28C8C83FC19}",
+        "source": "Defender Local",
+        "title": "Program:Win32/Contebrew.A!ml",
+        "severity": "High",
+        "category": "Settings Modifier",
+        "detection_source": "Real-Time Protection",
+        "detected_at": "2026-12-31T12:53:26.137000",
+        "additional_data": null,
+        "raw": "{\"Product Name\":\"Microsoft Defender Antivirus\",\"Product Version\":\"4.18.26110.10\",\"Detection ID\":\"{EC766687-893D-4F07-B945-B28C8C83FC19}\",\"Detection Time\":\"2026-12-31T11:53:26.137Z\",\"Unused\":\"\",\"Unused2\":\"\",\"Threat ID\":\"251873\",\"Threat Name\":\"Program:Win32/Contebrew.A!ml\",\"Severity ID\":\"4\",\"Severity Name\":\"High\",\"Category ID\":\"23\",\"Category Name\":\"Settings Modifier\",\"FWLink\":\"https://go.microsoft.com/fwlink/?linkid=37020\\u0026name=Program:Win32/Contebrew.A!ml\\u0026threatid=251873\\u0026enterprise=1\",\"Status Code\":\"1\",\"Status Description\":\"\",\"State\":\"1\",\"Source ID\":\"3\",\"Source Name\":\"Real-Time Protection\",\"Process Name\":\"C:\\\\DetonatorAgent\\\\DetonatorAgent.exe\",\"Detection User\":\"AzureAD\\\\DobinRutishauser\",\"Unused3\":\"\",\"Path\":\"file:_C:\\\\Users\\\\Public\\\\Downloads\\\\g9V7_app.exe\",\"Origin ID\":\"1\",\"Origin Name\":\"Local machine\",\"Execution ID\":\"1\",\"Execution Name\":\"Suspended\",\"Type ID\":\"8\",\"Type Name\":\"FastPath\",\"Pre Execution Status\":\"0\",\"Action ID\":\"9\",\"Action Name\":\"Not Applicable\",\"Unused4\":\"\",\"Error Code\":\"0x00000000\",\"Error Description\":\"The operation completed successfully. \",\"Unused5\":\"\",\"Post Clean Status\":\"0\",\"Additional Actions ID\":\"0\",\"Additional Actions String\":\"No additional actions required\",\"Remediation User\":\"\",\"Unused6\":\"\",\"Security intelligence Version\":\"AV: 1.469.52.0, AS: 1.469.52.0, NIS: 1.469.52.0\",\"Engine Version\":\"AM: 1.1.26110.12, NIS: 1.1.26110.12\"}",
+        "created_at": "2026-12-31T11:53:30.436805"
+      }
+    ],
+    "alert_count": 1,
+    "detected": true,
+    "monitoringEnabled": null,
+    "absorberStatus": "finished",
+    "edrVerdict": "file_detected",
+    "warnings": []
+  },
+  "error": null,
+  "submission_fetch_ok": true,
+  "artifacts": {
+    "directory": "4_thread_hijack/attempt-01",
+    "command": "4_thread_hijack/attempt-01/command.json",
+    "oracle_stdout": "4_thread_hijack/attempt-01/oracle_stdout.txt",
+    "oracle_stderr": "4_thread_hijack/attempt-01/oracle_stderr.txt",
+    "oracle_result": "4_thread_hijack/attempt-01/oracle_result.json",
+    "submission": "4_thread_hijack/attempt-01/submission.json",
+    "process_output_raw": "4_thread_hijack/attempt-01/process_output_raw.txt",
+    "process_stdout": "4_thread_hijack/attempt-01/process_stdout.txt",
+    "process_stderr": "4_thread_hijack/attempt-01/process_stderr.txt",
+    "alerts": "4_thread_hijack/attempt-01/alerts.json",
+    "alerts_dir": "4_thread_hijack/attempt-01/alerts",
+    "server_logs": "4_thread_hijack/attempt-01/server_logs.txt",
+    "agent_logs": "4_thread_hijack/attempt-01/agent_logs.txt",
+    "rededr_events": "4_thread_hijack/attempt-01/rededr_events.txt",
+    "rededr_logs": "4_thread_hijack/attempt-01/rededr_logs.txt",
+    "binary_copy": "4_thread_hijack/app.exe"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "attempt_dir": "4_thread_hijack/attempt-01",
+      "submission_id": 63,
+      "status": "virus",
+      "verdict": "file_detected",
+      "detected": true,
+      "technique_verified": false,
+      "error": null
+    }
+  ]
+}
